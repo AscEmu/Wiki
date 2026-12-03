@@ -10,20 +10,20 @@ This table contains item stats information.
 
 ## Structure
 
-Field                       | Type         | Default                          | Comment
---------------------------- | ------------ | -------------------------------- | -------
-[entry](#entry)             | mediumint(8) | unsigned NOT NULL DEFAULT '0'    | key
-[build](#build)             | smallint(6)  | 12340                            | key
-[type](#type)               | tinyint(3)   | unsigned NOT NULL DEFAULT '0'    | key
-[value](#value)             | smallint(6)  | NOT NULL DEFAULT '0'             |
+Field                       | Type             | Default                          | Comment
+--------------------------- | ---------------- | -------------------------------- | -------
+[entry](#entry)             | mediumint(8)     | unsigned NOT NULL DEFAULT '0'    | key
+[expansion](#expansion)     | tinyint unsigned | 3                                | key
+[type](#type)               | tinyint(3)       | unsigned NOT NULL DEFAULT '0'    | key
+[value](#value)             | smallint(6)      | NOT NULL DEFAULT '0'             |
 
 ### entry
 
 The entry ID of the item.
 
-### build
+### expansion
 
-Build number to determine if the data is for our current compiled version.
+Expansion the stats are valid from, see [Expansions](/Wiki/docs/docs_dev/clientversions/#expansions "Client versions"). The server loads, for every item, the rows with the highest expansion that does not exceed its own.
 
 ### type
 

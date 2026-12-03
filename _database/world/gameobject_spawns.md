@@ -10,37 +10,48 @@ This table contains the position and custom data for the spawned gameobject.
 
 ## Structure
 
-Field                                   | Type          | Default | Comment
---------------------------------------- | ------------- | ------- | -------
-[id](#id)                               | int unsigned  |         | key
-[min_build](#min_build)                 | int           | 12340   | key
-[max_build](#max_build)                 | int           | 12340   |
-[entry](#entry)                         | int unsigned  | 0       |
-[map](#map)                             | int unsigned  | 0       |
-[phase](#phase)                         | int unsigned  | 1       |
-[position_x](#position_x_z)             | float         | 0       |
-[position_y](#position_x_z)             | float         | 0       |
-[position_z](#position_x_z)             | float         | 0       |
-[orientation](#orientation)             | float         | 0       |
-[rotation0](#rotation_0-3)              | float         | 0       |
-[rotation1](#rotation_0-3)              | float         | 0       |
-[rotation2](#rotation_0-3)              | float         | 0       |
-[rotation3](#rotation_0-3)              | float         | 0       |
-[spawntimesecs](#spawntimesecs)         | int           | 0       |
-[state](#state)                         | int unsigned  | 0       |
-[event_entry](#event_entry)             | int           | 0       |
+Field                                   | Type             | Default | Comment
+--------------------------------------- | ---------------- | ------- | -------
+[id](#id)                               | int unsigned     |         | key
+[min_expansion](#min_expansion)         | tinyint unsigned | 3       | key
+[max_expansion](#max_expansion)         | tinyint unsigned | 3       |
+[entry](#entry)                         | int unsigned     | 0       |
+[map](#map)                             | int unsigned     | 0       |
+[phase](#phase)                         | int unsigned     | 1       |
+[position_x](#position_x_z)             | float            | 0       |
+[position_y](#position_x_z)             | float            | 0       |
+[position_z](#position_x_z)             | float            | 0       |
+[orientation](#orientation)             | float            | 0       |
+[rotation0](#rotation_0-3)              | float            | 0       |
+[rotation1](#rotation_0-3)              | float            | 0       |
+[rotation2](#rotation_0-3)              | float            | 0       |
+[rotation3](#rotation_0-3)              | float            | 0       |
+[spawntimesecs](#spawntimesecs)         | int              | 0       |
+[state](#state)                         | int unsigned     | 0       |
+[event_entry](#event_entry)             | int              | 0       |
+[timeline_mask](#timeline_mask)         | tinyint unsigned | 1       | key
 
 ### id
 
-The unique id of the spawn. Together with min_build it is the key of the row.
+The unique id of the spawn. Together with **min_expansion** and **timeline_mask** it is the key of the row.
 
-### min_build
+### min_expansion
 
-First client build the row is valid for. A row is used when the build of the server lies between min_build and max_build. A spawn that exists unchanged in several builds keeps one row whose max_build is raised; a moved spawn gets a new row.
+First expansion the row is valid for, counted inside the timeline (see [Expansions](/Wiki/docs/docs_dev/clientversions/#expansions "Client versions")). A row is used when the expansion of the server lies between **min_expansion** and **max_expansion** and **timeline_mask** contains its timeline. A spawn that exists unchanged in several expansions keeps one row whose **max_expansion** is raised; a moved spawn gets a new row.
 
-### max_build
+### max_expansion
 
-Last client build the row is valid for.
+Last expansion the row is valid for.
+
+### timeline_mask
+
+The timelines the row is valid for, the values can be added.
+
+<pre>
+1 = main timeline (Vanilla ... Midnight)
+2 = classic timeline (Classic Era ... MoP Classic)
+4 = WoW Forever
+</pre>
 
 ### entry
 

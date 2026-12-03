@@ -10,30 +10,43 @@ This table defines the trainable spells for a trainer.
 
 ## Structure
 
-Field                                                                                    | Type    | Default | Comment
----------------------------------------------------------------------------------------- | ------- | ------- | -------
-[id](#id)                                                                                | int(11) | 0       | Unique Key
-[min_build](#min_build)                                                                  | int(11) | 0       | Unique Key
-[max_build](#max_build)                                                                  | int(11) | 0       |        
-[cast_spell](#cast_spell)                                                                | int(11) | 0       | Unique Key
-[learn_spell](#learn_spell)                                                              | int(11) | 0       | Unique Key
-[spellcost](#spellcost)                                                                  | int(11) | 0       |        
-[reqspell](#reqspell)                                                                    | int(11) | 0       |        
-[reqskill](#reqskill)                                                                    | int(11) | 0       |        
-[reqskillvalue](#reqskillvalue)                                                          | int(11) | 0       |        
-[reqlevel](#reqlevel)                                                                    | int(11) | 0       |        
-[deletespell](#deletespell)                                                              | int(11) | 0       |        
-[static](#static)                                                                        | int(11) | 0       |        
+Field                                                                                    | Type             | Default | Comment
+---------------------------------------------------------------------------------------- | ---------------- | ------- | ----------
+[id](#id)                                                                                | int(11)          | 0       | Unique Key
+[min_expansion](#min_expansion)                                                          | tinyint unsigned | 1       | Unique Key
+[max_expansion](#max_expansion)                                                          | tinyint unsigned | 4       |
+[cast_spell](#cast_spell)                                                                | int(11)          | 0       | Unique Key
+[learn_spell](#learn_spell)                                                              | int(11)          | 0       | Unique Key
+[spellcost](#spellcost)                                                                  | int(11)          | 0       |
+[reqspell](#reqspell)                                                                    | int(11)          | 0       |
+[reqskill](#reqskill)                                                                    | int(11)          | 0       |
+[reqskillvalue](#reqskillvalue)                                                          | int(11)          | 0       |
+[reqlevel](#reqlevel)                                                                    | int(11)          | 0       |
+[deletespell](#deletespell)                                                              | int(11)          | 0       |
+[static](#static)                                                                        | int(11)          | 0       |
+[timeline_mask](#timeline_mask)                                                          | tinyint unsigned | 1       | Unique Key
 
 ### id
 
 The Id for defining a set of spells for a trainer.
 
-### min_build
-The first build this row is valid to train. A set holds the rows of every build, the server loads the rows whose range contains its build.
+### min_expansion
 
-### max_build
-The last build this row is valid to train.
+First expansion this row is valid to train, counted inside the timeline (see [Expansions](/Wiki/docs/docs_dev/clientversions/#expansions "Client versions")). A set holds the rows of every expansion, the server loads the rows whose range contains its expansion and whose **timeline_mask** contains its timeline.
+
+### max_expansion
+
+Last expansion this row is valid to train.
+
+### timeline_mask
+
+The timelines the row is valid for, the values can be added.
+
+<pre>
+1 = main timeline (Vanilla ... Midnight)
+2 = classic timeline (Classic Era ... MoP Classic)
+4 = WoW Forever
+</pre>
 
 ### cast_spell
 

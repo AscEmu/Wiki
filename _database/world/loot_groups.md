@@ -13,7 +13,7 @@ This table contains the loot groups the loot tables link to. A group is a reusab
 Field                              | Type             | Default | Comment
 ---------------------------------- | ---------------- | ------- | -------
 [groupid](#groupid)                | int unsigned     |         | key
-[build](#build)                    | int unsigned     | 0       | key
+[expansion](#expansion)            | tinyint unsigned | 1       | key
 [itemid](#itemid)                  | int unsigned     | 0       | key
 [group_link](#group_link)          | int unsigned     | 0       | key
 [chance](#chance)                  | float            | 0       |
@@ -25,9 +25,9 @@ Field                              | Type             | Default | Comment
 
 The id of the group. The loot tables ([loot_creatures](/Wiki/database/world/loot_creatures/ "Loot creatures"), [loot_gameobjects](/Wiki/database/world/loot_gameobjects/ "Loot gameobjects"), [loot_items](/Wiki/database/world/loot_items/ "Loot items"), [loot_fishing](/Wiki/database/world/loot_fishing/ "Loot fishing"), [loot_pickpocketing](/Wiki/database/world/loot_pickpocketing/ "Loot pickpocketing"), [loot_skinning](/Wiki/database/world/loot_skinning/ "Loot skinning")) reference it in their **groupid** column. The disenchant groups use 900000 + the disenchant id of the item.
 
-### build
+### expansion
 
-Client build the group is valid from. The server loads, for every group, the rows with the highest build that does not exceed its own build.
+Expansion the group is valid from, see [Expansions](/Wiki/docs/docs_dev/clientversions/#expansions "Client versions"). The server loads, for every group, the rows with the highest expansion that does not exceed its own.
 
 ### itemid
 

@@ -12,21 +12,32 @@ This table contains the skills for the players on create.
 
 Field                           | Type                   | Default | Comment
 ------------------------------- | ---------------------- | ------- | -------
-[min_build](#min_build)         | int                    | 5875    | key
-[max_build](#max_build)         | int                    | 18414   | key
+[min_expansion](#min_expansion) | tinyint unsigned       | 1       | key
+[max_expansion](#max_expansion) | tinyint unsigned       | 5       | key
 [raceMask](#raceMask)           | int                    | 0       | key
 [classMask](#classMask)         | int                    | 0       | key
 [skillid](#skillid)             | smallint(5)            | 0       |        
 [level](#level)                 | smallint(5)            | 0       |        
 [note](#note)                   | VARCHAR(100)           | 0       |       
+[timeline_mask](#timeline_mask) | tinyint unsigned       | 1       | key
 
-### min_build
+### min_expansion
 
-First client build the row is valid for. A row is used when the build of the server lies between min_build and max_build.
+First expansion the row is valid for, counted inside the timeline (see [Expansions](/Wiki/docs/docs_dev/clientversions/#expansions "Client versions")). A row is used when the expansion of the server lies between **min_expansion** and **max_expansion** and **timeline_mask** contains its timeline.
 
-### max_build
+### max_expansion
 
-Last client build the row is valid for.
+Last expansion the row is valid for.
+
+### timeline_mask
+
+The timelines the row is valid for, the values can be added.
+
+<pre>
+1 = main timeline (Vanilla ... Midnight)
+2 = classic timeline (Classic Era ... MoP Classic)
+4 = WoW Forever
+</pre>
 
 ### raceMask
 

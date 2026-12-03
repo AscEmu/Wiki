@@ -10,19 +10,19 @@ This table contains the the bar and button actions for players on create.
 
 ## Structure
 
-Field             | Type          | Default | Comment
------------------ | ------------- | ------- | -------
-[build](#build)   | smallint(6)   | 12340   | key
-[race](#race)     | tinyint(3)    | 0       | key
-[class](#class)   | tinyint(3)    | 0       | key
-[button](#button) | tinyint(3)    | 0       |        
-[action](#action) | mediumint(10) | 0       |        
-[type](#type)     | tinyint(3)    | 0       |        
-[misc](#misc)     | tinyint(3)    | 0       |        
+Field                   | Type             | Default | Comment
+----------------------- | ---------------- | ------- | -------
+[expansion](#expansion) | tinyint unsigned | 5       | key
+[race](#race)           | tinyint(3)       | 0       | key
+[class](#class)         | tinyint(3)       | 0       | key
+[button](#button)       | tinyint(3)       | 0       |
+[action](#action)       | mediumint(10)    | 0       |
+[type](#type)           | tinyint(3)       | 0       |
+[misc](#misc)           | tinyint(3)       | 0       |
 
-### build
+### expansion
 
-Build number used by AE to determine if the data is for our current compiled version.
+Expansion the buttons are valid from, see [Expansions](/Wiki/docs/docs_dev/clientversions/#expansions "Client versions"). The server loads, for every race and class, the rows with the highest expansion that does not exceed its own.
 
 ### race
 

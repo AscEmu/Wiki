@@ -10,52 +10,63 @@ This table contains spells that creatures use instead of advanced scripting.
 
 ## Structure
 
-Field                                                           | Type          | Default | Comment 
---------------------------------------------------------------- | ------------- | ------- | --------
-[id](#id)                                                       | int(11)       |         | key, auto
-[min_build](#min_build)                                         | smallint(6)   | 12340   | key
-[max_build](#max_build)                                         | smallint(6)   | 12340   |
-[entry](#entry)                                                 | mediumint(10) |         | 
-[map](#map)                                                     | smallint(5)   |         |         
-[position_x](#positions)                                        | float(0)      |         |         
-[position_y](#positions)                                        | float(0)      |         |         
-[position_z](#positions)                                        | float(0)      |         |         
-[orientation](#positions)                                       | float(0)      |         |         
-[movetype](#movetype)                                           | tinyint(3)    | 0       |         
-[displayid](#displayid)                                         | mediumint(10) | 0       |         
-[faction](#faction)                                             | mediumint(10) | 14      |         
-[flags](#flags)                                                 | int(10)       | 0       |         
-[pvp_flagged](#pvp_flagged)                                     | tinyint(1)    | 0       |         
-[bytes0](#bytes0)                                               | int(10)       | 0       |         
-[emote_state](#emote_state)                                     | smallint(5)   | 0       |         
-[npc_respawn_link](#npc_respawn_link)                           | int(10)       | 0       |         
-[channel_spell](#channel_spell)                                 | int(10)       | 0       |         
-[channel_target_sqlid](#channel_target_sqlid)                   | int(10)       | 0       |         
-[channel_target_sqlid_creature](#channel_target_sqlid_creature) | int(10)       | 0       |         
-[standstate](#standstate)                                       | tinyint(3)    | 0       |         
-[death_state](#death_state)                                     | tinyint(3)    | 0       |         
-[mountdisplayid](#mountdisplayid)                               | int(10)       | 0       |         
-[sheath_state](#sheath_state)                                   | tinyint(1)    | 0       |         
-[slot1item](#slot1item)                                         | int(10)       | 0       |         
-[slot2item](#slot2item)                                         | int(10)       | 0       |         
-[slot3item](#slot3item)                                         | int(10)       | 0       |         
-[CanFly](#CanFly)                                               | smallint(3)   | 0       |         
-[phase](#phase)                                                 | int(10)       | 0       |         
-[event_entry](#event_entry)                                     | int(6)        | 0       |     
-[wander_distance](#wander_distance)                             | int(6)        | 0       |     
-[waypoint_group](#waypoint_group)                               | int(6)        | 0       |        
+Field                                                           | Type             | Default | Comment
+--------------------------------------------------------------- | ---------------- | ------- | ---------
+[id](#id)                                                       | int(11)          |         | key, auto
+[min_expansion](#min_expansion)                                 | tinyint unsigned | 3       | key
+[max_expansion](#max_expansion)                                 | tinyint unsigned | 3       |
+[entry](#entry)                                                 | mediumint(10)    |         |
+[map](#map)                                                     | smallint(5)      |         |
+[position_x](#positions)                                        | float(0)         |         |
+[position_y](#positions)                                        | float(0)         |         |
+[position_z](#positions)                                        | float(0)         |         |
+[orientation](#positions)                                       | float(0)         |         |
+[movetype](#movetype)                                           | tinyint(3)       | 0       |
+[displayid](#displayid)                                         | mediumint(10)    | 0       |
+[faction](#faction)                                             | mediumint(10)    | 14      |
+[flags](#flags)                                                 | int(10)          | 0       |
+[pvp_flagged](#pvp_flagged)                                     | tinyint(1)       | 0       |
+[bytes0](#bytes0)                                               | int(10)          | 0       |
+[emote_state](#emote_state)                                     | smallint(5)      | 0       |
+[npc_respawn_link](#npc_respawn_link)                           | int(10)          | 0       |
+[channel_spell](#channel_spell)                                 | int(10)          | 0       |
+[channel_target_sqlid](#channel_target_sqlid)                   | int(10)          | 0       |
+[channel_target_sqlid_creature](#channel_target_sqlid_creature) | int(10)          | 0       |
+[standstate](#standstate)                                       | tinyint(3)       | 0       |
+[death_state](#death_state)                                     | tinyint(3)       | 0       |
+[mountdisplayid](#mountdisplayid)                               | int(10)          | 0       |
+[sheath_state](#sheath_state)                                   | tinyint(1)       | 0       |
+[slot1item](#slot1item)                                         | int(10)          | 0       |
+[slot2item](#slot2item)                                         | int(10)          | 0       |
+[slot3item](#slot3item)                                         | int(10)          | 0       |
+[CanFly](#CanFly)                                               | smallint(3)      | 0       |
+[phase](#phase)                                                 | int(10)          | 0       |
+[event_entry](#event_entry)                                     | int(6)           | 0       |
+[wander_distance](#wander_distance)                             | int(6)           | 0       |
+[waypoint_group](#waypoint_group)                               | int(6)           | 0       |
+[timeline_mask](#timeline_mask)                                 | tinyint unsigned | 1       | key
 
 ### id
 
 Spawn ID of the creature (unique, auto)
 
-### min_build
+### min_expansion
 
-Build number this spawn was introduced.
+First expansion the row is valid for, counted inside the timeline (see [Expansions](/Wiki/docs/docs_dev/clientversions/#expansions "Client versions")). A row is used when the expansion of the server lies between **min_expansion** and **max_expansion** and **timeline_mask** contains its timeline.
 
-### max_build
+### max_expansion
 
-Max Build number this spawn is valid for.
+Last expansion the row is valid for.
+
+### timeline_mask
+
+The timelines the row is valid for, the values can be added.
+
+<pre>
+1 = main timeline (Vanilla ... Midnight)
+2 = classic timeline (Classic Era ... MoP Classic)
+4 = WoW Forever
+</pre>
 
 ### entry
 

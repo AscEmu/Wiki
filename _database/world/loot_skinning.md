@@ -13,7 +13,7 @@ This table contains the skinning, mining and herbalism loot of creatures.
 Field                              | Type             | Default | Comment
 ---------------------------------- | ---------------- | ------- | -------
 [entryid](#entryid)                | int unsigned     |         | key
-[build](#build)                    | int unsigned     | 0       | key
+[expansion](#expansion)            | tinyint unsigned | 1       | key
 [difficulty](#difficulty)          | tinyint unsigned | 0       | key
 [itemid](#itemid)                  | int unsigned     | 0       | key
 [groupid](#groupid)                | int unsigned     | 0       | key
@@ -23,15 +23,15 @@ Field                              | Type             | Default | Comment
 [maxcount](#maxcount)              | int unsigned     | 1       |
 [is_currency](#is_currency)        | tinyint unsigned | 0       |
 
-A row is either an item (**itemid** set, **groupid** 0) or a link to a group of [loot_groups](/Wiki/database/world/loot_groups/ "Loot groups") (**groupid** set, **itemid** 0). The rows of an entry form one loot set per build and difficulty.
+A row is either an item (**itemid** set, **groupid** 0) or a link to a group of [loot_groups](/Wiki/database/world/loot_groups/ "Loot groups") (**groupid** set, **itemid** 0). The rows of an entry form one loot set per expansion and difficulty.
 
 ### entryid
 
 The entry ID of the creature from the [creature_properties](/Wiki/database/world/creature_properties/ "Creature properties") table.
 
-### build
+### expansion
 
-Client build the loot set is valid from. The server loads, for every entry, the rows with the highest build that does not exceed its own build. A set is only stored where the loot differs from the previous build.
+Expansion the loot set is valid from, see [Expansions](/Wiki/docs/docs_dev/clientversions/#expansions "Client versions"). The server loads, for every entry, the rows with the highest expansion that does not exceed its own. A set is only stored where the loot differs from the previous expansion.
 
 ### difficulty
 

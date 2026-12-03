@@ -10,32 +10,43 @@ This table is for simple creature scripts e.g. trashmobs in several instances.
 
 ## Structure
 
-Field                                                                                | Type     | Default | Comment
------------------------------------------------------------------------------------- | -------- | ------- | -------
-[min_build](#min-max_build)                                                          | int       | 12340  |        
-[max_build](#min-max_build)                                                          | int       | 12340  |        
-[entry](#entry)                                                                      | int       |        |        
-[difficulty](#difficulty)                                                            | tinyint   | 0      |        
-[phase](#phase)                                                                      | tinyint   | 0      |        
-[event](#event)                                                                      | tinyint   | 0      |        
-[action](#action)                                                                    | tinyint   | 0      |        
-[maxCount](#maxCount)                                                                | tinyint   | 0      |        
-[chance](#chance)                                                                    | float     | 1      |        
-[spell](#spell)                                                                      | int       | 0      |        
-[spell_type](#spell_type)                                                            | int       | 0      |        
-[triggered](#triggered)                                                              | tinyint   | 0      | 1 = true, 0 = false       
-[target](#target)                                                                    | int       | 0      |        
-[cooldownMin](#cooldownmin-max)                                                      | int       | 0      |        
-[cooldownMax](#cooldownmin-max)                                                      | int       | 0      |        
-[minHealth](#min-maxhealth)                                                          | float     | 0      |        
-[maxHealth](#min-maxhealth)                                                          | float     | 100    |        
-[textId](#textId)                                                                    | int       | 0      |        
-[misc1](#misc1)                                                                      | int       | 0      |        
-[comments](#comments)                                                                | text      | NULL   |        
+Field                                                                                | Type             | Default | Comment
+------------------------------------------------------------------------------------ | ---------------- | ------- | -------------------
+[min_expansion](#min-max_expansion)                                                  | tinyint unsigned | 3       |
+[max_expansion](#min-max_expansion)                                                  | tinyint unsigned | 3       |
+[entry](#entry)                                                                      | int              |         |
+[difficulty](#difficulty)                                                            | tinyint          | 0       |
+[phase](#phase)                                                                      | tinyint          | 0       |
+[event](#event)                                                                      | tinyint          | 0       |
+[action](#action)                                                                    | tinyint          | 0       |
+[maxCount](#maxCount)                                                                | tinyint          | 0       |
+[chance](#chance)                                                                    | float            | 1       |
+[spell](#spell)                                                                      | int              | 0       |
+[spell_type](#spell_type)                                                            | int              | 0       |
+[triggered](#triggered)                                                              | tinyint          | 0       | 1 = true, 0 = false
+[target](#target)                                                                    | int              | 0       |
+[cooldownMin](#cooldownmin-max)                                                      | int              | 0       |
+[cooldownMax](#cooldownmin-max)                                                      | int              | 0       |
+[minHealth](#min-maxhealth)                                                          | float            | 0       |
+[maxHealth](#min-maxhealth)                                                          | float            | 100     |
+[textId](#textId)                                                                    | int              | 0       |
+[misc1](#misc1)                                                                      | int              | 0       |
+[comments](#comments)                                                                | text             | NULL    |
+[timeline_mask](#timeline_mask)                                                      | tinyint unsigned | 1       |
 
-### min-max_build
+### min-max_expansion
 
-The build range for this script to be loaded.
+The expansion range for this script to be loaded, counted inside the timeline (see [Expansions](/Wiki/docs/docs_dev/clientversions/#expansions "Client versions")). A row is used when the expansion of the server lies between **min_expansion** and **max_expansion** and **timeline_mask** contains its timeline.
+
+### timeline_mask
+
+The timelines the row is valid for, the values can be added.
+
+<pre>
+1 = main timeline (Vanilla ... Midnight)
+2 = classic timeline (Classic Era ... MoP Classic)
+4 = WoW Forever
+</pre>
 
 ### entry
 

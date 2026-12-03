@@ -10,165 +10,165 @@ This table contains the information about the quests.
 
 ## Structure
 
-Field                                                   | Type      | Default                                             | Comment         
-------------------------------------------------------- | --------- | --------------------------------------------------- | ----------------
-[entry](#entry)                                         | int(10)   | unsigned NOT NULL DEFAULT '0'                       | key
-[build](#build)                                         | smallint(6)   | 12340                                           | key
-[ZoneId](#ZoneId)                                       | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[sort](#sort)                                           | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[flags](#flags)                                         | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[MinLevel](#MinLevel)                                   | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[questlevel](#questlevel)                               | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[Type](#Type)                                           | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RequiredRaces](#RequiredRaces)                         | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RequiredClass](#RequiredClass)                         | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RequiredTradeskill](#RequiredTradeskill)               | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RequiredTradeskillValue](#RequiredTradeskillValue)     | int(5)    | unsigned NOT NULL DEFAULT '0'                       |                 
-[RequiredRepFaction](#RequiredRepFaction)               | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RequiredRepValue](#RequiredRepValue)                   | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[LimitTime](#LimitTime)                                 | int(10)   | unsigned NOT NULL DEFAULT '0'                       | NOT IMPLEMENTED!
-[SpecialFlags](#SpecialFlags)                           | int(10)   | unsigned NOT NULL DEFAULT '0'                       | NOT USED!       
-[PrevQuestId](#PrevQuestId)                             | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[NextQuestId](#NextQuestId)                             | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[srcItem](#srcItem)                                     | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[SrcItemCount](#SrcItemCount)                           | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[Title](#Title)                                         | char(255) | NOT NULL                                            |                 
-[Details](#Details)                                     | text      | CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL |                 
-[Objectives](#Objectives)                               | text      | CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL |                 
-[CompletionText](#CompletionText)                       | text      | CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL |                 
-[IncompleteText](#IncompleteText)                       | text      | CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL |                 
-[EndText](#EndText)                                     | text      | CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL |                 
-[ObjectiveText1](#ObjectiveText)                        | text      | CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL |                 
-[ObjectiveText2](#ObjectiveText)                        | text      | CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL |                 
-[ObjectiveText3](#ObjectiveText)                        | text      | CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL |                 
-[ObjectiveText4](#ObjectiveText)                        | text      | CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL |                 
-[ReqItemId1](#ReqItemId)                                | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ReqItemId2](#ReqItemId)                                | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ReqItemId3](#ReqItemId)                                | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ReqItemId4](#ReqItemId)                                | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ReqItemId5](#ReqItemId)                                | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ReqItemId6](#ReqItemId)                                | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ReqItemCount1](#ReqItemCount)                          | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ReqItemCount2](#ReqItemCount)                          | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ReqItemCount3](#ReqItemCount)                          | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ReqItemCount4](#ReqItemCount)                          | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ReqItemCount5](#ReqItemCount)                          | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ReqItemCount6](#ReqItemCount)                          | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ReqKillMobOrGOId1](#ReqKillMobOrGOId)                  | int(10)   | NOT NULL DEFAULT '0'                                |                 
-[ReqKillMobOrGOId2](#ReqKillMobOrGOId)                  | int(10)   | NOT NULL DEFAULT '0'                                |                 
-[ReqKillMobOrGOId3](#ReqKillMobOrGOId)                  | int(10)   | NOT NULL DEFAULT '0'                                |                 
-[ReqKillMobOrGOId4](#ReqKillMobOrGOId)                  | int(10)   | NOT NULL DEFAULT '0'                                |                 
-[ReqKillMobOrGOCount1](#ReqKillMobOrGOCount)            | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ReqKillMobOrGOCount2](#ReqKillMobOrGOCount)            | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ReqKillMobOrGOCount3](#ReqKillMobOrGOCount)            | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ReqKillMobOrGOCount4](#ReqKillMobOrGOCount)            | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ReqCastSpellId1](#ReqCastSpellId)                      | int(11)   | NOT NULL DEFAULT '0'                                |                 
-[ReqCastSpellId2](#ReqCastSpellId)                      | int(11)   | NOT NULL DEFAULT '0'                                |                 
-[ReqCastSpellId3](#ReqCastSpellId)                      | int(11)   | NOT NULL DEFAULT '0'                                |                 
-[ReqCastSpellId4](#ReqCastSpellId)                      | int(11)   | NOT NULL DEFAULT '0'                                |                 
-[ReqEmoteId1](#ReqEmoteId)                              | int(10)   | unsigned DEFAULT '0'                                |                 
-[ReqEmoteId2](#ReqEmoteId)                              | int(10)   | unsigned DEFAULT '0'                                |                 
-[ReqEmoteId3](#ReqEmoteId)                              | int(10)   | unsigned DEFAULT '0'                                |                 
-[ReqEmoteId4](#ReqEmoteId)                              | int(10)   | unsigned DEFAULT '0'                                |                 
-[RewChoiceItemId1](#RewChoiceItemId)                    | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewChoiceItemId2](#RewChoiceItemId)                    | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewChoiceItemId3](#RewChoiceItemId)                    | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewChoiceItemId4](#RewChoiceItemId)                    | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewChoiceItemId5](#RewChoiceItemId)                    | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewChoiceItemId6](#RewChoiceItemId)                    | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewChoiceItemCount1](#RewChoiceItemCount)              | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewChoiceItemCount2](#RewChoiceItemCount)              | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewChoiceItemCount3](#RewChoiceItemCount)              | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewChoiceItemCount4](#RewChoiceItemCount)              | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewChoiceItemCount5](#RewChoiceItemCount)              | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewChoiceItemCount6](#RewChoiceItemCount)              | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewItemId1](#RewItemId)                                | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewItemId2](#RewItemId)                                | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewItemId3](#RewItemId)                                | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewItemId4](#RewItemId)                                | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewItemCount1](#RewItemCount)                          | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewItemCount2](#RewItemCount)                          | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewItemCount3](#RewItemCount)                          | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewItemCount4](#RewItemCount)                          | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewRepFaction1](#RewRepFaction)                        | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewRepFaction2](#RewRepFaction)                        | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewRepFaction3](#RewRepFaction)                        | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewRepFaction4](#RewRepFaction)                        | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewRepFaction5](#RewRepFaction)                        | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewRepFaction6](#RewRepFaction)                        | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewRepValue1](#RewRepValue)                            | int(10)   | NOT NULL DEFAULT '0'                                |                 
-[RewRepValue2](#RewRepValue)                            | int(10)   | NOT NULL DEFAULT '0'                                |                 
-[RewRepValue3](#RewRepValue)                            | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewRepValue4](#RewRepValue)                            | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewRepValue5](#RewRepValue)                            | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewRepValue6](#RewRepValue)                            | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewRepLimit](#RewRepLimit)                             | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewMoney](#RewMoney)                                   | int(10)   | NOT NULL DEFAULT '0'                                |                 
-[RewXP](#RewXP)                                         | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewSpell](#RewSpell)                                   | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[CastSpell](#CastSpell)                                 | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[MailTemplateId](#MailTemplateId)                       | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[MailDelaySecs](#MailDelaySecs)                         | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[MailSendItem](#MailSendItem)                           | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[PointMapId](#PointMapId)                               | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[PointX](#PointX)                                       | float     | NOT NULL DEFAULT '0'                                |                 
-[PointY](#PointY)                                       | float     | NOT NULL DEFAULT '0'                                |                 
-[PointOpt](#PointOpt)                                   | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewardMoneyAtMaxLevel](#RewardMoneyAtMaxLevel)         | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ExploreTrigger1](#ExploreTrigger)                      | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ExploreTrigger2](#ExploreTrigger)                      | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ExploreTrigger3](#ExploreTrigger)                      | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ExploreTrigger4](#ExploreTrigger)                      | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RequiredOneOfQuest](#RequiredOneOfQuest)               | longtext  | NOT NULL                                            |                 
-[RequiredQuest1](#RequiredQuest)                        | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RequiredQuest2](#RequiredQuest)                        | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RequiredQuest3](#RequiredQuest)                        | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RequiredQuest4](#RequiredQuest)                        | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RemoveQuests](#RemoveQuests)                           | longtext  | NOT NULL                                            |                 
-[ReceiveItemId1](#ReceiveItemId)                        | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ReceiveItemId2](#ReceiveItemId)                        | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ReceiveItemId3](#ReceiveItemId)                        | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ReceiveItemId4](#ReceiveItemId)                        | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ReceiveItemCount1](#ReceiveItemCount)                  | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ReceiveItemCount2](#ReceiveItemCount)                  | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ReceiveItemCount3](#ReceiveItemCount)                  | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[ReceiveItemCount4](#ReceiveItemCount)                  | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[IsRepeatable](#IsRepeatable)                           | int(11)   | NOT NULL DEFAULT '0'                                |                 
-[bonushonor](#bonushonor)                               | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[bonusarenapoints](#bonusarenapoints)                   | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[rewardtitleid](#rewardtitleid)                         | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[rewardtalents](#rewardtalents)                         | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[suggestedplayers](#suggestedplayers)                   | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[detailemotecount](#detailemotecount)                   | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[detailemote1](#detailemote)                            | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[detailemote2](#detailemote)                            | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[detailemote3](#detailemote)                            | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[detailemote4](#detailemote)                            | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[detailemotedelay1](#detailemotedelay)                  | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[detailemotedelay2](#detailemotedelay)                  | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[detailemotedelay3](#detailemotedelay)                  | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[detailemotedelay4](#detailemotedelay)                  | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[completionemotecnt](#completionemotecnt)               | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[completionemote1](#completionemote)                    | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[completionemote2](#completionemote)                    | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[completionemote3](#completionemote)                    | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[completionemote4](#completionemote)                    | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[completionemotedelay1](#completionemotedelay)          | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[completionemotedelay2](#completionemotedelay)          | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[completionemotedelay3](#completionemotedelay)          | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[completionemotedelay4](#completionemotedelay)          | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[completeemote](#completeemote)                         | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[incompleteemote](#incompleteemote)                     | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[iscompletedbyspelleffect](#iscompletedbyspelleffect)   | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
-[RewXPId](#RewXPId)                                     | int(10)   | unsigned NOT NULL DEFAULT '0'                       |                 
+Field                                                   | Type             | Default                                             | Comment
+------------------------------------------------------- | ---------------- | --------------------------------------------------- | ----------------
+[entry](#entry)                                         | int(10)          | unsigned NOT NULL DEFAULT '0'                       | key
+[expansion](#expansion)                                 | tinyint unsigned | 3                                                   | key
+[ZoneId](#ZoneId)                                       | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[sort](#sort)                                           | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[flags](#flags)                                         | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[MinLevel](#MinLevel)                                   | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[questlevel](#questlevel)                               | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[Type](#Type)                                           | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RequiredRaces](#RequiredRaces)                         | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RequiredClass](#RequiredClass)                         | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RequiredTradeskill](#RequiredTradeskill)               | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RequiredTradeskillValue](#RequiredTradeskillValue)     | int(5)           | unsigned NOT NULL DEFAULT '0'                       |
+[RequiredRepFaction](#RequiredRepFaction)               | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RequiredRepValue](#RequiredRepValue)                   | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[LimitTime](#LimitTime)                                 | int(10)          | unsigned NOT NULL DEFAULT '0'                       | NOT IMPLEMENTED!
+[SpecialFlags](#SpecialFlags)                           | int(10)          | unsigned NOT NULL DEFAULT '0'                       | NOT USED!
+[PrevQuestId](#PrevQuestId)                             | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[NextQuestId](#NextQuestId)                             | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[srcItem](#srcItem)                                     | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[SrcItemCount](#SrcItemCount)                           | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[Title](#Title)                                         | char(255)        | NOT NULL                                            |
+[Details](#Details)                                     | text             | CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL |
+[Objectives](#Objectives)                               | text             | CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL |
+[CompletionText](#CompletionText)                       | text             | CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL |
+[IncompleteText](#IncompleteText)                       | text             | CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL |
+[EndText](#EndText)                                     | text             | CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL |
+[ObjectiveText1](#ObjectiveText)                        | text             | CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL |
+[ObjectiveText2](#ObjectiveText)                        | text             | CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL |
+[ObjectiveText3](#ObjectiveText)                        | text             | CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL |
+[ObjectiveText4](#ObjectiveText)                        | text             | CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL |
+[ReqItemId1](#ReqItemId)                                | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ReqItemId2](#ReqItemId)                                | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ReqItemId3](#ReqItemId)                                | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ReqItemId4](#ReqItemId)                                | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ReqItemId5](#ReqItemId)                                | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ReqItemId6](#ReqItemId)                                | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ReqItemCount1](#ReqItemCount)                          | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ReqItemCount2](#ReqItemCount)                          | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ReqItemCount3](#ReqItemCount)                          | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ReqItemCount4](#ReqItemCount)                          | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ReqItemCount5](#ReqItemCount)                          | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ReqItemCount6](#ReqItemCount)                          | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ReqKillMobOrGOId1](#ReqKillMobOrGOId)                  | int(10)          | NOT NULL DEFAULT '0'                                |
+[ReqKillMobOrGOId2](#ReqKillMobOrGOId)                  | int(10)          | NOT NULL DEFAULT '0'                                |
+[ReqKillMobOrGOId3](#ReqKillMobOrGOId)                  | int(10)          | NOT NULL DEFAULT '0'                                |
+[ReqKillMobOrGOId4](#ReqKillMobOrGOId)                  | int(10)          | NOT NULL DEFAULT '0'                                |
+[ReqKillMobOrGOCount1](#ReqKillMobOrGOCount)            | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ReqKillMobOrGOCount2](#ReqKillMobOrGOCount)            | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ReqKillMobOrGOCount3](#ReqKillMobOrGOCount)            | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ReqKillMobOrGOCount4](#ReqKillMobOrGOCount)            | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ReqCastSpellId1](#ReqCastSpellId)                      | int(11)          | NOT NULL DEFAULT '0'                                |
+[ReqCastSpellId2](#ReqCastSpellId)                      | int(11)          | NOT NULL DEFAULT '0'                                |
+[ReqCastSpellId3](#ReqCastSpellId)                      | int(11)          | NOT NULL DEFAULT '0'                                |
+[ReqCastSpellId4](#ReqCastSpellId)                      | int(11)          | NOT NULL DEFAULT '0'                                |
+[ReqEmoteId1](#ReqEmoteId)                              | int(10)          | unsigned DEFAULT '0'                                |
+[ReqEmoteId2](#ReqEmoteId)                              | int(10)          | unsigned DEFAULT '0'                                |
+[ReqEmoteId3](#ReqEmoteId)                              | int(10)          | unsigned DEFAULT '0'                                |
+[ReqEmoteId4](#ReqEmoteId)                              | int(10)          | unsigned DEFAULT '0'                                |
+[RewChoiceItemId1](#RewChoiceItemId)                    | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewChoiceItemId2](#RewChoiceItemId)                    | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewChoiceItemId3](#RewChoiceItemId)                    | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewChoiceItemId4](#RewChoiceItemId)                    | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewChoiceItemId5](#RewChoiceItemId)                    | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewChoiceItemId6](#RewChoiceItemId)                    | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewChoiceItemCount1](#RewChoiceItemCount)              | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewChoiceItemCount2](#RewChoiceItemCount)              | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewChoiceItemCount3](#RewChoiceItemCount)              | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewChoiceItemCount4](#RewChoiceItemCount)              | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewChoiceItemCount5](#RewChoiceItemCount)              | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewChoiceItemCount6](#RewChoiceItemCount)              | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewItemId1](#RewItemId)                                | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewItemId2](#RewItemId)                                | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewItemId3](#RewItemId)                                | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewItemId4](#RewItemId)                                | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewItemCount1](#RewItemCount)                          | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewItemCount2](#RewItemCount)                          | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewItemCount3](#RewItemCount)                          | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewItemCount4](#RewItemCount)                          | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewRepFaction1](#RewRepFaction)                        | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewRepFaction2](#RewRepFaction)                        | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewRepFaction3](#RewRepFaction)                        | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewRepFaction4](#RewRepFaction)                        | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewRepFaction5](#RewRepFaction)                        | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewRepFaction6](#RewRepFaction)                        | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewRepValue1](#RewRepValue)                            | int(10)          | NOT NULL DEFAULT '0'                                |
+[RewRepValue2](#RewRepValue)                            | int(10)          | NOT NULL DEFAULT '0'                                |
+[RewRepValue3](#RewRepValue)                            | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewRepValue4](#RewRepValue)                            | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewRepValue5](#RewRepValue)                            | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewRepValue6](#RewRepValue)                            | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewRepLimit](#RewRepLimit)                             | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewMoney](#RewMoney)                                   | int(10)          | NOT NULL DEFAULT '0'                                |
+[RewXP](#RewXP)                                         | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewSpell](#RewSpell)                                   | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[CastSpell](#CastSpell)                                 | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[MailTemplateId](#MailTemplateId)                       | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[MailDelaySecs](#MailDelaySecs)                         | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[MailSendItem](#MailSendItem)                           | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[PointMapId](#PointMapId)                               | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[PointX](#PointX)                                       | float            | NOT NULL DEFAULT '0'                                |
+[PointY](#PointY)                                       | float            | NOT NULL DEFAULT '0'                                |
+[PointOpt](#PointOpt)                                   | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewardMoneyAtMaxLevel](#RewardMoneyAtMaxLevel)         | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ExploreTrigger1](#ExploreTrigger)                      | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ExploreTrigger2](#ExploreTrigger)                      | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ExploreTrigger3](#ExploreTrigger)                      | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ExploreTrigger4](#ExploreTrigger)                      | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RequiredOneOfQuest](#RequiredOneOfQuest)               | longtext         | NOT NULL                                            |
+[RequiredQuest1](#RequiredQuest)                        | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RequiredQuest2](#RequiredQuest)                        | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RequiredQuest3](#RequiredQuest)                        | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RequiredQuest4](#RequiredQuest)                        | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RemoveQuests](#RemoveQuests)                           | longtext         | NOT NULL                                            |
+[ReceiveItemId1](#ReceiveItemId)                        | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ReceiveItemId2](#ReceiveItemId)                        | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ReceiveItemId3](#ReceiveItemId)                        | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ReceiveItemId4](#ReceiveItemId)                        | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ReceiveItemCount1](#ReceiveItemCount)                  | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ReceiveItemCount2](#ReceiveItemCount)                  | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ReceiveItemCount3](#ReceiveItemCount)                  | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[ReceiveItemCount4](#ReceiveItemCount)                  | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[IsRepeatable](#IsRepeatable)                           | int(11)          | NOT NULL DEFAULT '0'                                |
+[bonushonor](#bonushonor)                               | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[bonusarenapoints](#bonusarenapoints)                   | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[rewardtitleid](#rewardtitleid)                         | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[rewardtalents](#rewardtalents)                         | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[suggestedplayers](#suggestedplayers)                   | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[detailemotecount](#detailemotecount)                   | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[detailemote1](#detailemote)                            | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[detailemote2](#detailemote)                            | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[detailemote3](#detailemote)                            | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[detailemote4](#detailemote)                            | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[detailemotedelay1](#detailemotedelay)                  | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[detailemotedelay2](#detailemotedelay)                  | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[detailemotedelay3](#detailemotedelay)                  | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[detailemotedelay4](#detailemotedelay)                  | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[completionemotecnt](#completionemotecnt)               | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[completionemote1](#completionemote)                    | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[completionemote2](#completionemote)                    | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[completionemote3](#completionemote)                    | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[completionemote4](#completionemote)                    | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[completionemotedelay1](#completionemotedelay)          | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[completionemotedelay2](#completionemotedelay)          | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[completionemotedelay3](#completionemotedelay)          | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[completionemotedelay4](#completionemotedelay)          | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[completeemote](#completeemote)                         | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[incompleteemote](#incompleteemote)                     | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[iscompletedbyspelleffect](#iscompletedbyspelleffect)   | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
+[RewXPId](#RewXPId)                                     | int(10)          | unsigned NOT NULL DEFAULT '0'                       |
 
 ### entry
 
 The unique entry ID of the quest.
 
-### build
+### expansion
 
-Build number to determine if the data is for our current compiled version.
+Expansion the row is valid from, see [Expansions](/Wiki/docs/docs_dev/clientversions/#expansions "Client versions"). The server loads, for every entry, the row with the highest expansion that does not exceed its own, so a row is only needed where the data differs from the previous expansion.
 
 ### ZoneId
 

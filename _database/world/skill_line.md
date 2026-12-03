@@ -14,16 +14,16 @@ A server with its own client data (12.x) reads the lines from the client and doe
 
 Field                              | Type              | Default | Comment
 ---------------------------------- | ----------------- | ------- | -------
-[build](#build)                    | int unsigned      |         | key
+[expansion](#expansion)            | tinyint unsigned  | 1       | key
 [id](#id)                          | smallint unsigned |         | key
 [category](#category)              | tinyint unsigned  | 0       |
 [parent](#parent)                  | smallint unsigned | 0       |
 [tier](#tier)                      | tinyint unsigned  | 0       |
 [name](#name)                      | varchar(64)       |         |
 
-### build
+### expansion
 
-Client build the row is valid from. The server loads, for every id, the row with the highest build that does not exceed its own build.
+Expansion the row is valid from, see [Expansions](/Wiki/docs/docs_dev/clientversions/#expansions "Client versions"). The server loads, for every id, the row with the highest expansion that does not exceed its own.
 
 ### id
 

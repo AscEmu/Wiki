@@ -10,24 +10,24 @@ This table contains item spells information.
 
 ## Structure
 
-Field                                                   | Type         | Default                          | Comment
-------------------------------------------------------- | ------------ | -------------------------------- | -------
-[entry](#entry)                                         | mediumint(8) | unsigned NOT NULL DEFAULT '0'    | key
-[build](#build)                                         | smallint(6)  | 12340                            | key
-[spellid](#spellid)                                     | mediumint(8) | NOT NULL DEFAULT '0'             | key
-[spelltrigger](#spelltrigger)                           | tinyint(3)   | unsigned NOT NULL DEFAULT '0'    |
-[spellcharges](#spellcharges)                           | smallint(4)  | NOT NULL DEFAULT '0'             |
-[spellcooldown](#spellcooldown)                         | int(11)      | NOT NULL DEFAULT '-1'            |
-[spellcategory](#spellcategory)                         | smallint(5)  | unsigned NOT NULL DEFAULT '0'    |
-[spellcategorycooldown](#spellcategorycooldown)         | int(11)      | NOT NULL DEFAULT '-1'            |
+Field                                                   | Type             | Default                          | Comment
+------------------------------------------------------- | ---------------- | -------------------------------- | -------
+[entry](#entry)                                         | mediumint(8)     | unsigned NOT NULL DEFAULT '0'    | key
+[expansion](#expansion)                                 | tinyint unsigned | 3                                | key
+[spellid](#spellid)                                     | mediumint(8)     | NOT NULL DEFAULT '0'             | key
+[spelltrigger](#spelltrigger)                           | tinyint(3)       | unsigned NOT NULL DEFAULT '0'    |
+[spellcharges](#spellcharges)                           | smallint(4)      | NOT NULL DEFAULT '0'             |
+[spellcooldown](#spellcooldown)                         | int(11)          | NOT NULL DEFAULT '-1'            |
+[spellcategory](#spellcategory)                         | smallint(5)      | unsigned NOT NULL DEFAULT '0'    |
+[spellcategorycooldown](#spellcategorycooldown)         | int(11)          | NOT NULL DEFAULT '-1'            |
 
 ### entry
 
 The entry ID of the item.
 
-### build
+### expansion
 
-Build number to determine if the data is for our current compiled version.
+Expansion the spells are valid from, see [Expansions](/Wiki/docs/docs_dev/clientversions/#expansions "Client versions"). The server loads, for every item, the rows with the highest expansion that does not exceed its own.
 
 ### spellid
 

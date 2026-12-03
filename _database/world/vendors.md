@@ -10,24 +10,24 @@ This table defines the selling items for vendors.
 
 ## Structure
 
-Field                                                                             | Type          | Default | Comment              
---------------------------------------------------------------------------------- | ------------- | ------- | ---------------------
-[entry](#entry)                                                                   | int(10)       | 0       |                      
-[build](#build)                                                                   | int unsigned  | 5875    | key
-[item](#item)                                                                     | int(10)       | 0       |                      
-[amount](#amount)                                                                 | int(10)       | 0       | This is min_amount...
-[max_amount](#max_amount)                                                         | int(10)       | 0       |                      
-[inctime](#inctime)                                                               | bigint(20)    | 0       |                      
-[extended_cost](#extended_cost)                                                   | int(11)       | 0       |                      
-[comment](#comment)                                                               | varchar(100)  |         | 
+Field                                                                             | Type             | Default | Comment
+--------------------------------------------------------------------------------- | ---------------- | ------- | ---------------------
+[entry](#entry)                                                                   | int(10)          | 0       |
+[expansion](#expansion)                                                           | tinyint unsigned | 1       | key
+[item](#item)                                                                     | int(10)          | 0       |
+[amount](#amount)                                                                 | int(10)          | 0       | This is min_amount...
+[max_amount](#max_amount)                                                         | int(10)          | 0       |
+[inctime](#inctime)                                                               | bigint(20)       | 0       |
+[extended_cost](#extended_cost)                                                   | int(11)          | 0       |
+[comment](#comment)                                                               | varchar(100)     |         |
 
 ### entry
 
 The entry ID of the vendor from [creature_properties](/Wiki/database/world/creature_properties/ "Creature properties")
 
-### build
+### expansion
 
-Client build the row is valid from. The server loads, for every entry, the row with the highest build that does not exceed its own build, so a row is only needed where the data differs from the previous build. The list of a vendor is taken as a whole: all rows of the entry share the build of the highest matching row.
+Expansion the row is valid from, see [Expansions](/Wiki/docs/docs_dev/clientversions/#expansions "Client versions"). The server loads, for every entry, the row with the highest expansion that does not exceed its own, so a row is only needed where the data differs from the previous expansion. The list of a vendor is taken as a whole: all rows of the entry share the expansion of the highest matching row.
 
 ### item
 

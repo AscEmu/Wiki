@@ -11,22 +11,23 @@ This table overrides scaling coefficients used by the server for individual spel
 
 It allows database developers to correct or adjust scaling values when the coefficients provided by DBC are incorrect or missing. 
 
-Overrides can be applied per spell, per effect index, and per client build range.
+Overrides can be applied per spell, per effect index, and per expansion range.
 
-If a record exists in this table and the current server build falls within the specified build range, the server will use the overridden values instead of the default scaling values.
+If a record exists in this table and the expansion of the server falls within the specified range, the server will use the overridden values instead of the default scaling values.
 
 ## Structure
 
-Field                                         | Type         | Default | Comment        
---------------------------------------------- | ------------ | ------- | ---------------
-[spell_id](#spell_id)                         | int unsigned | 0       | Spell entry ID.
-[effectIndex](#effectIndex)                   | tinyint      | 0       | Spell effect index.
-[min_build](#min_build)                       | int unsigned | 12340   | Minimum client build this override applies to.
-[max_build](#max_build)                       | int unsigned | 12340   | Maximum client build this override applies to.
-[sp_coefficient](#sp_coefficient)             | float        | NULL    | Spell Power scaling coefficient override.
-[ap_coefficient](#ap_coefficient)             | float        | NULL    | Attack Power scaling coefficient override.
-[flags](#flags)                               | tinyint      | 0       | Override behavior flags.
-[description](#description)                   | varchar(100) | NULL    | Developer description.
+Field                                         | Type             | Default | Comment
+--------------------------------------------- | ---------------- | ------- | ------------------------------------------
+[spell_id](#spell_id)                         | int unsigned     | 0       | Spell entry ID.
+[effectIndex](#effectIndex)                   | tinyint          | 0       | Spell effect index.
+[min_expansion](#min_expansion)               | tinyint unsigned | 3       | First expansion this override applies to.
+[max_expansion](#max_expansion)               | tinyint unsigned | 3       | Last expansion this override applies to.
+[sp_coefficient](#sp_coefficient)             | float            | NULL    | Spell Power scaling coefficient override.
+[ap_coefficient](#ap_coefficient)             | float            | NULL    | Attack Power scaling coefficient override.
+[flags](#flags)                               | tinyint          | 0       | Override behavior flags.
+[description](#description)                   | varchar(100)     | NULL    | Developer description.
+[timeline_mask](#timeline_mask)               | tinyint unsigned | 1       | Timelines this override applies to.
 
 
 ### spell_id
@@ -50,14 +51,24 @@ Value                                         | Meaning
 2                                             | Third effect
 
 
-### min_build
+### min_expansion
 
-Build number this override is valid.
+First expansion the row is valid for, counted inside the timeline (see [Expansions](/Wiki/docs/docs_dev/clientversions/#expansions "Client versions")). A row is used when the expansion of the server lies between **min_expansion** and **max_expansion** and **timeline_mask** contains its timeline.
 
 
-### max_build
+### max_expansion
 
-Max Build number this override is valid for.
+Last expansion the row is valid for.
+
+### timeline_mask
+
+The timelines the row is valid for, the values can be added.
+
+<pre>
+1 = main timeline (Vanilla ... Midnight)
+2 = classic timeline (Classic Era ... MoP Classic)
+4 = WoW Forever
+</pre>
 
 
 ### sp_coefficient

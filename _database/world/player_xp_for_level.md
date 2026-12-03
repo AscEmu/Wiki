@@ -10,19 +10,19 @@ This table defines the needed xp for player levelup.
 
 ## Structure
 
-Field                               | Type        | Default | Comment
------------------------------------ | ----------- | ------- | -------
-[player_lvl](#player_lvl)           | tinyint(3)  |         | key
-[build](#build)                     | smallint(6) | 12340   | key
-[next_lvl_req_xp](#next_lvl_req_xp) | int(11)     |         |        
+Field                               | Type             | Default | Comment
+----------------------------------- | ---------------- | ------- | -------
+[player_lvl](#player_lvl)           | tinyint(3)       |         | key
+[expansion](#expansion)             | tinyint unsigned | 3       | key
+[next_lvl_req_xp](#next_lvl_req_xp) | int(11)          |         |
 
 ### player_lvl
 
 The (current) playerlevel.
 
-### build
+### expansion
 
-Build number to determine if the data is for our current compiled version.
+Expansion the row is valid from, see [Expansions](/Wiki/docs/docs_dev/clientversions/#expansions "Client versions"). The server loads, for every level, the row with the highest expansion that does not exceed its own, so a row is only needed where the data differs from the previous expansion.
 
 ### next_lvl_req_xp
 

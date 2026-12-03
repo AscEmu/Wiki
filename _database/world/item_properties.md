@@ -10,87 +10,87 @@ This table contains most of the items information.
 
 ## Structure
 
-Field                                                         | Type         | Default                          | Comment
-------------------------------------------------------------- | ------------ | -------------------------------- | -------
-[entry](#entry)                                               | mediumint(8) | unsigned NOT NULL DEFAULT '0'    | key
-[build](#build)                                               | smallint(6)  | 12340                            | key
-[class](#class)                                               | tinyint(3)   | unsigned NOT NULL DEFAULT '0'    |
-[subclass](#subclass)                                         | tinyint(3)   | unsigned NOT NULL DEFAULT '0'    |
-[field4](#field4)                                             | int(11)      | NOT NULL DEFAULT '-1'            |
-[name1](#name1)                                               | varchar(255) | NOT NULL DEFAULT                 |
-[displayid](#displayid)                                       | mediumint(8) | unsigned NOT NULL DEFAULT '0'    |
-[quality](#quality)                                           | tinyint(3)   | unsigned NOT NULL DEFAULT '0'    |
-[flags](#flags)                                               | int(11)      | unsigned NOT NULL DEFAULT '0'    |
-[flags2](#flags2)                                             | int(11)      | unsigned NOT NULL DEFAULT '0'    |
-[buyprice](#buyprice)                                         | int(10)      | unsigned NOT NULL DEFAULT '0'    |
-[sellprice](#sellprice)                                       | int(10)      | unsigned NOT NULL DEFAULT '0'    |
-[inventorytype](#inventorytype)                               | tinyint(3)   | unsigned NOT NULL DEFAULT '0'    |
-[allowableclass](#allowableclass)                             | int(11)      | NOT NULL DEFAULT '-1'            |
-[allowablerace](#allowablerace)                               | int(11)      | NOT NULL DEFAULT '-1'            |
-[itemlevel](#itemlevel)                                       | smallint(5)  | unsigned NOT NULL DEFAULT '0'    |
-[requiredlevel](#requiredlevel)                               | tinyint(3)   | unsigned NOT NULL DEFAULT '0'    |
-[RequiredSkill](#RequiredSkill)                               | smallint(5)  | unsigned NOT NULL DEFAULT '0'    |
-[RequiredSkillRank](#RequiredSkillRank)                       | smallint(5)  | unsigned NOT NULL DEFAULT '0'    |
-[RequiredSpell](#RequiredSpell)                               | mediumint(8) | unsigned NOT NULL DEFAULT '0'    |
-[RequiredPlayerRank1](#RequiredPlayerRank1)                   | mediumint(8) | unsigned NOT NULL DEFAULT '0'    |
-[RequiredPlayerRank2](#RequiredPlayerRank2)                   | mediumint(8) | unsigned NOT NULL DEFAULT '0'    |
-[RequiredFaction](#RequiredFaction)                           | smallint(5)  | unsigned NOT NULL DEFAULT '0'    |
-[RequiredFactionStanding](#RequiredFactionStanding)           | smallint(5)  | unsigned NOT NULL DEFAULT '0'    |
-[Unique](#Unique)                                             | int(11)      | NOT NULL DEFAULT '1'             |
-[maxcount](#maxcount)                                         | int(11)      | NOT NULL DEFAULT '0'             |
-[ContainerSlots](#ContainerSlots)                             | tinyint(3)   | unsigned NOT NULL DEFAULT '0'    |
-[ScaledStatsDistributionId](#ScaledStatsDistributionId)       | smallint(6)  | NOT NULL DEFAULT '0'             |
-[ScaledStatsDistributionFlags](#ScaledStatsDistributionFlags) | int(6)       | unsigned NOT NULL DEFAULT '0'    |
-[dmg_min1](#dmg_min_max_1_2)                                  | float        | NOT NULL DEFAULT '0'             |
-[dmg_max1](#dmg_min_max_1_2)                                  | float        | NOT NULL DEFAULT '0'             |
-[dmg_type1](#dmg_type1_2)                                     | tinyint(3)   | unsigned NOT NULL DEFAULT '0'    |
-[dmg_min2](#dmg_min_max_1_2)                                  | float        | NOT NULL DEFAULT '0'             |
-[dmg_max2](#dmg_min_max_1_2)                                  | float        | NOT NULL DEFAULT '0'             |
-[dmg_type2](#dmg_type1_2)                                     | tinyint(3)   | unsigned NOT NULL DEFAULT '0'    |
-[armor](#armor)                                               | smallint(5)  | unsigned NOT NULL DEFAULT '0'    |
-[delay](#delay)                                               | smallint(5)  | unsigned NOT NULL DEFAULT '1000' |
-[ammo_type](#ammo_type)                                       | tinyint(3)   | unsigned NOT NULL DEFAULT '0'    |
-[range](#range)                                               | float        | NOT NULL DEFAULT '0'             |
-[bonding](#bonding)                                           | tinyint(3)   | unsigned NOT NULL DEFAULT '0'    |
-[description](#description)                                   | varchar(255) | NOT NULL DEFAULT                 |
-[page_id](#page_id)                                           | mediumint(8) | unsigned NOT NULL DEFAULT '0'    |
-[page_language](#page_language)                               | tinyint(3)   | unsigned NOT NULL DEFAULT '0'    |
-[page_material](#page_material)                               | tinyint(3)   | unsigned NOT NULL DEFAULT '0'    |
-[quest_id](#quest_id)                                         | mediumint(8) | unsigned NOT NULL DEFAULT '0'    |
-[lock_id](#lock_id)                                           | mediumint(8) | unsigned NOT NULL DEFAULT '0'    |
-[lock_material](#lock_material)                               | tinyint(4)   | NOT NULL DEFAULT '0'             |
-[sheathID](#sheathID)                                         | tinyint(3)   | unsigned NOT NULL DEFAULT '0'    |
-[randomprop](#randomprop)                                     | mediumint(8) | NOT NULL DEFAULT '0'             |
-[randomsuffix](#randomsuffix)                                 | mediumint(8) | unsigned NOT NULL DEFAULT '0'    |
-[block](#block)                                               | mediumint(8) | unsigned NOT NULL DEFAULT '0'    |
-[itemset](#itemset)                                           | mediumint(8) | unsigned NOT NULL DEFAULT '0'    |
-[MaxDurability](#MaxDurability)                               | smallint(5)  | unsigned NOT NULL DEFAULT '0'    |
-[ZoneNameID](#ZoneNameID)                                     | mediumint(8) | unsigned NOT NULL DEFAULT '0'    |
-[mapid](#mapid)                                               | smallint(6)  | NOT NULL DEFAULT '0'             |
-[bagfamily](#bagfamily)                                       | mediumint(9) | NOT NULL DEFAULT '0'             |
-[TotemCategory](#TotemCategory)                               | mediumint(9) | NOT NULL DEFAULT '0'             |
-[socket_color_1](#socket_color_1_3)                           | tinyint(4)   | NOT NULL DEFAULT '0'             |
-[unk201_3](#unk201_3)                                         | mediumint(9) | NOT NULL DEFAULT '0'             |
-[socket_color_2](#socket_color_1_3)                           | tinyint(4)   | NOT NULL DEFAULT '0'             |
-[unk201_5](#unk201_5)                                         | mediumint(9) | NOT NULL DEFAULT '0'             |
-[socket_color_3](#socket_color_1_3)                           | tinyint(4)   | NOT NULL DEFAULT '0'             |
-[unk201_7](#unk201_7)                                         | mediumint(9) | NOT NULL DEFAULT '0'             |
-[socket_bonus](#socket_bonus)                                 | mediumint(9) | NOT NULL DEFAULT '0'             |
-[GemProperties](#GemProperties)                               | mediumint(9) | NOT NULL DEFAULT '0'             |
-[ReqDisenchantSkill](#ReqDisenchantSkill)                     | smallint(6)  | NOT NULL DEFAULT '-1'            |
-[ArmorDamageModifier](#ArmorDamageModifier)                   | float        | NOT NULL DEFAULT '0'             |
-[existingduration](#existingduration)                         | int(11)      | NOT NULL DEFAULT '0'             |
-[ItemLimitCategoryId](#ItemLimitCategoryId)                   | smallint(6)  | NOT NULL DEFAULT '0'             |
-[HolidayId](#HolidayId)                                       | int(11)      | unsigned NOT NULL DEFAULT '0'    |
-[food_type](#food_type)                                       | smallint(1)  | unsigned NOT NULL DEFAULT '0'    |
+Field                                                         | Type             | Default                          | Comment
+------------------------------------------------------------- | ---------------- | -------------------------------- | -------
+[entry](#entry)                                               | mediumint(8)     | unsigned NOT NULL DEFAULT '0'    | key
+[expansion](#expansion)                                       | tinyint unsigned | 3                                | key
+[class](#class)                                               | tinyint(3)       | unsigned NOT NULL DEFAULT '0'    |
+[subclass](#subclass)                                         | tinyint(3)       | unsigned NOT NULL DEFAULT '0'    |
+[field4](#field4)                                             | int(11)          | NOT NULL DEFAULT '-1'            |
+[name1](#name1)                                               | varchar(255)     | NOT NULL DEFAULT                 |
+[displayid](#displayid)                                       | mediumint(8)     | unsigned NOT NULL DEFAULT '0'    |
+[quality](#quality)                                           | tinyint(3)       | unsigned NOT NULL DEFAULT '0'    |
+[flags](#flags)                                               | int(11)          | unsigned NOT NULL DEFAULT '0'    |
+[flags2](#flags2)                                             | int(11)          | unsigned NOT NULL DEFAULT '0'    |
+[buyprice](#buyprice)                                         | int(10)          | unsigned NOT NULL DEFAULT '0'    |
+[sellprice](#sellprice)                                       | int(10)          | unsigned NOT NULL DEFAULT '0'    |
+[inventorytype](#inventorytype)                               | tinyint(3)       | unsigned NOT NULL DEFAULT '0'    |
+[allowableclass](#allowableclass)                             | int(11)          | NOT NULL DEFAULT '-1'            |
+[allowablerace](#allowablerace)                               | int(11)          | NOT NULL DEFAULT '-1'            |
+[itemlevel](#itemlevel)                                       | smallint(5)      | unsigned NOT NULL DEFAULT '0'    |
+[requiredlevel](#requiredlevel)                               | tinyint(3)       | unsigned NOT NULL DEFAULT '0'    |
+[RequiredSkill](#RequiredSkill)                               | smallint(5)      | unsigned NOT NULL DEFAULT '0'    |
+[RequiredSkillRank](#RequiredSkillRank)                       | smallint(5)      | unsigned NOT NULL DEFAULT '0'    |
+[RequiredSpell](#RequiredSpell)                               | mediumint(8)     | unsigned NOT NULL DEFAULT '0'    |
+[RequiredPlayerRank1](#RequiredPlayerRank1)                   | mediumint(8)     | unsigned NOT NULL DEFAULT '0'    |
+[RequiredPlayerRank2](#RequiredPlayerRank2)                   | mediumint(8)     | unsigned NOT NULL DEFAULT '0'    |
+[RequiredFaction](#RequiredFaction)                           | smallint(5)      | unsigned NOT NULL DEFAULT '0'    |
+[RequiredFactionStanding](#RequiredFactionStanding)           | smallint(5)      | unsigned NOT NULL DEFAULT '0'    |
+[Unique](#Unique)                                             | int(11)          | NOT NULL DEFAULT '1'             |
+[maxcount](#maxcount)                                         | int(11)          | NOT NULL DEFAULT '0'             |
+[ContainerSlots](#ContainerSlots)                             | tinyint(3)       | unsigned NOT NULL DEFAULT '0'    |
+[ScaledStatsDistributionId](#ScaledStatsDistributionId)       | smallint(6)      | NOT NULL DEFAULT '0'             |
+[ScaledStatsDistributionFlags](#ScaledStatsDistributionFlags) | int(6)           | unsigned NOT NULL DEFAULT '0'    |
+[dmg_min1](#dmg_min_max_1_2)                                  | float            | NOT NULL DEFAULT '0'             |
+[dmg_max1](#dmg_min_max_1_2)                                  | float            | NOT NULL DEFAULT '0'             |
+[dmg_type1](#dmg_type1_2)                                     | tinyint(3)       | unsigned NOT NULL DEFAULT '0'    |
+[dmg_min2](#dmg_min_max_1_2)                                  | float            | NOT NULL DEFAULT '0'             |
+[dmg_max2](#dmg_min_max_1_2)                                  | float            | NOT NULL DEFAULT '0'             |
+[dmg_type2](#dmg_type1_2)                                     | tinyint(3)       | unsigned NOT NULL DEFAULT '0'    |
+[armor](#armor)                                               | smallint(5)      | unsigned NOT NULL DEFAULT '0'    |
+[delay](#delay)                                               | smallint(5)      | unsigned NOT NULL DEFAULT '1000' |
+[ammo_type](#ammo_type)                                       | tinyint(3)       | unsigned NOT NULL DEFAULT '0'    |
+[range](#range)                                               | float            | NOT NULL DEFAULT '0'             |
+[bonding](#bonding)                                           | tinyint(3)       | unsigned NOT NULL DEFAULT '0'    |
+[description](#description)                                   | varchar(255)     | NOT NULL DEFAULT                 |
+[page_id](#page_id)                                           | mediumint(8)     | unsigned NOT NULL DEFAULT '0'    |
+[page_language](#page_language)                               | tinyint(3)       | unsigned NOT NULL DEFAULT '0'    |
+[page_material](#page_material)                               | tinyint(3)       | unsigned NOT NULL DEFAULT '0'    |
+[quest_id](#quest_id)                                         | mediumint(8)     | unsigned NOT NULL DEFAULT '0'    |
+[lock_id](#lock_id)                                           | mediumint(8)     | unsigned NOT NULL DEFAULT '0'    |
+[lock_material](#lock_material)                               | tinyint(4)       | NOT NULL DEFAULT '0'             |
+[sheathID](#sheathID)                                         | tinyint(3)       | unsigned NOT NULL DEFAULT '0'    |
+[randomprop](#randomprop)                                     | mediumint(8)     | NOT NULL DEFAULT '0'             |
+[randomsuffix](#randomsuffix)                                 | mediumint(8)     | unsigned NOT NULL DEFAULT '0'    |
+[block](#block)                                               | mediumint(8)     | unsigned NOT NULL DEFAULT '0'    |
+[itemset](#itemset)                                           | mediumint(8)     | unsigned NOT NULL DEFAULT '0'    |
+[MaxDurability](#MaxDurability)                               | smallint(5)      | unsigned NOT NULL DEFAULT '0'    |
+[ZoneNameID](#ZoneNameID)                                     | mediumint(8)     | unsigned NOT NULL DEFAULT '0'    |
+[mapid](#mapid)                                               | smallint(6)      | NOT NULL DEFAULT '0'             |
+[bagfamily](#bagfamily)                                       | mediumint(9)     | NOT NULL DEFAULT '0'             |
+[TotemCategory](#TotemCategory)                               | mediumint(9)     | NOT NULL DEFAULT '0'             |
+[socket_color_1](#socket_color_1_3)                           | tinyint(4)       | NOT NULL DEFAULT '0'             |
+[unk201_3](#unk201_3)                                         | mediumint(9)     | NOT NULL DEFAULT '0'             |
+[socket_color_2](#socket_color_1_3)                           | tinyint(4)       | NOT NULL DEFAULT '0'             |
+[unk201_5](#unk201_5)                                         | mediumint(9)     | NOT NULL DEFAULT '0'             |
+[socket_color_3](#socket_color_1_3)                           | tinyint(4)       | NOT NULL DEFAULT '0'             |
+[unk201_7](#unk201_7)                                         | mediumint(9)     | NOT NULL DEFAULT '0'             |
+[socket_bonus](#socket_bonus)                                 | mediumint(9)     | NOT NULL DEFAULT '0'             |
+[GemProperties](#GemProperties)                               | mediumint(9)     | NOT NULL DEFAULT '0'             |
+[ReqDisenchantSkill](#ReqDisenchantSkill)                     | smallint(6)      | NOT NULL DEFAULT '-1'            |
+[ArmorDamageModifier](#ArmorDamageModifier)                   | float            | NOT NULL DEFAULT '0'             |
+[existingduration](#existingduration)                         | int(11)          | NOT NULL DEFAULT '0'             |
+[ItemLimitCategoryId](#ItemLimitCategoryId)                   | smallint(6)      | NOT NULL DEFAULT '0'             |
+[HolidayId](#HolidayId)                                       | int(11)          | unsigned NOT NULL DEFAULT '0'    |
+[food_type](#food_type)                                       | smallint(1)      | unsigned NOT NULL DEFAULT '0'    |
 
 ### entry
 
 The entry ID of the item.
 
-### build
+### expansion
 
-Build number to determine if the data is for our current compiled version.
+Expansion the row is valid from, see [Expansions](/Wiki/docs/docs_dev/clientversions/#expansions "Client versions"). The server loads, for every entry, the row with the highest expansion that does not exceed its own, so a row is only needed where the data differs from the previous expansion.
 
 ### class
 

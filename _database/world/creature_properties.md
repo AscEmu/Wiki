@@ -10,93 +10,93 @@ This table contains the properties and configuration data used by creatures.
 
 ## Structure
 
-Field                                               | Type          | Default | Comment
---------------------------------------------------- | ------------- | ------- | -------
-[entry](#entry)                                     | int(30)       | 0       | key
-[build](#build)                                     | smallint(6)   | 12340   | key
-[killcredit1](#killcredit_1)                        | int(10)       | 0       |
-[killcredit2](#killcredit_2)                        | int(10)       | 0       |
-[male_displayid](#displayids_male_female)           | int(10)       | 0       |
-[female_displayid](#displayids_male_female)         | int(10)       | 0       |
-[male_displayid2](#displayids_male_female)          | int(10)       | 0       |
-[female_displayid2](#displayids_male_female)        | int(10)       | 0       |
-[name](#name)                                       | varchar(100)  |         |
-[subname](#subname)                                 | varchar(100)  |         |
-[icon_name](#icon_name)                             | varchar(100)  |         |
-[type_flags](#type_flags)                           | int(10)       | 0       |
-[type](#type)                                       | int(10)       | 0       |
-[family](#family)                                   | int(10)       | 0       |
-[rank](#rank)                                       | int(10)       | 0       |
-[encounter](#encounter)                             | int(10)       | 0       |
-[base_attack_mod](#base_attack_mod)                 | float(0)      | 1       |
-[range_attack_mod](#range_attack_mod)               | float(0)      | 1       |
-[leader](#leader)                                   | tinyint(3)    | 0       |
-[minlevel](#minlevel)                               | int(30)       |         |
-[maxlevel](#maxlevel)                               | int(30)       |         |
-[faction](#faction)                                 | int(30)       | 0       |
-[minhealth](#minhealth)                             | int(30)       |         |
-[maxhealth](#maxhealth)                             | int(30)       | 0       |
-[mana](#mana)                                       | int(30)       | 0       |
-[scale](#scale)                                     | float(0)      | 0       |
-[npcflags](#npcflags)                               | int(30)       | 0       |
-[attacktime](#attacktime)                           | int(30)       | 0       |
-[attack_school](#attack_school)                     | tinyint(1)    | 0       |
-[mindamage](#mindamage)                             | float(0)      | 0       |
-[maxdamage](#maxdamage)                             | float(0)      | 0       |
-[can_ranged](#can_ranged)                           | int(11)       | 0       |
-[rangedattacktime](#rangedattacktime)               | int(30)       | 0       |
-[rangedmindamage](#rangedmindamage)                 | float(0)      | 0       |
-[rangedmaxdamage](#rangedmaxdamage)                 | float(0)      | 0       |
-[respawntime](#respawntime)                         | int(30)       | 0       |
-[armor](#armor)                                     | mediumint(10) | 0       |
-[resistance1](#resistance1)                         | smallint(5)   | 0       | Holy resistance.
-[resistance2](#resistance2)                         | smallint(5)   | 0       | Fire resistance.
-[resistance3](#resistance3)                         | smallint(5)   | 0       | Nature resistance.
-[resistance4](#resistance4)                         | smallint(5)   | 0       | Frost resistance.
-[resistance5](#resistance5)                         | smallint(5)   | 0       | Shadow resistance.
-[resistance6](#resistance6)                         | smallint(5)   | 0       | Arcane resistance.
-[combat_reach](#combat_reach)                       | float(0)      | 1       |
-[bounding_radius](#bounding_radius)                 | float(0)      | 1       |
-[auras](#auras)                                     | longtext(0)   |         |
-[boss](#boss)                                       | int(11)       | 0       |
-[money](#money)                                     | int(30)       | 0       |
-[isTriggerNpc](#istriggernpc)                       | smallint(5)   | 0       |
-[walk_speed](#walk_speed)                           | float(0)      | 2.5     |
-[run_speed](#run_speed)                             | float(0)      | 8       |
-[fly_speed](#fly_speed)                             | float(0)      | 14      |
-[extra_a9_flags](#extra_a9_flags)                   | int(30)       | 0       |
-[spell1](#spells_1_8)                               | int(10)       | 0       |
-[spell2](#spells_1_8)                               | int(10)       | 0       |
-[spell3](#spells_1_8)                               | int(10)       | 0       |
-[spell4](#spells_1_8)                               | int(10)       | 0       |
-[spell5](#spells_1_8)                               | int(10)       | 0       |
-[spell6](#spells_1_8)                               | int(10)       | 0       |
-[spell7](#spells_1_8)                               | int(10)       | 0       |
-[spell8](#spells_1_8)                               | int(10)       | 0       |
-[spell_flags](#spell_flags)                         | int(30)       | 0       |
-[modImmunities](#modimmunities)                     | int(30)       | 0       |
-[isTrainingDummy](#istrainingdummy)                 | int(10)       | 0       |
-[guardtype](#guardtype)                             | int(10)       | 0       |
-[summonguard](#summonguard)                         | int(10)       | 0       |
-[spelldataid](#spelldataid)                         | int(10)       | 0       |
-[vehicleid](#vehicleid)                             | int(10)       | 0       |
-[rooted](#rooted)                                   | int(10)       | 0       |
-[questitem1](#questitems_1_6)                       | int(11)       | 0       |
-[questitem2](#questitems_1_6)                       | int(11)       | 0       |
-[questitem3](#questitems_1_6)                       | int(11)       | 0       |
-[questitem4](#questitems_1_6)                       | int(11)       | 0       |
-[questitem5](#questitems_1_6)                       | int(11)       | 0       |
-[questitem6](#questitems_1_6)                       | int(11)       | 0       |
-[waypointid](#waypointid)                           | int(10)       | 0       |
-[gossipId](#gossipId)                               | int unsigned  | 0       | 
+Field                                               | Type             | Default | Comment
+--------------------------------------------------- | ---------------- | ------- | ------------------
+[entry](#entry)                                     | int(30)          | 0       | key
+[expansion](#expansion)                             | tinyint unsigned | 3       | key
+[killcredit1](#killcredit_1)                        | int(10)          | 0       |
+[killcredit2](#killcredit_2)                        | int(10)          | 0       |
+[male_displayid](#displayids_male_female)           | int(10)          | 0       |
+[female_displayid](#displayids_male_female)         | int(10)          | 0       |
+[male_displayid2](#displayids_male_female)          | int(10)          | 0       |
+[female_displayid2](#displayids_male_female)        | int(10)          | 0       |
+[name](#name)                                       | varchar(100)     |         |
+[subname](#subname)                                 | varchar(100)     |         |
+[icon_name](#icon_name)                             | varchar(100)     |         |
+[type_flags](#type_flags)                           | int(10)          | 0       |
+[type](#type)                                       | int(10)          | 0       |
+[family](#family)                                   | int(10)          | 0       |
+[rank](#rank)                                       | int(10)          | 0       |
+[encounter](#encounter)                             | int(10)          | 0       |
+[base_attack_mod](#base_attack_mod)                 | float(0)         | 1       |
+[range_attack_mod](#range_attack_mod)               | float(0)         | 1       |
+[leader](#leader)                                   | tinyint(3)       | 0       |
+[minlevel](#minlevel)                               | int(30)          |         |
+[maxlevel](#maxlevel)                               | int(30)          |         |
+[faction](#faction)                                 | int(30)          | 0       |
+[minhealth](#minhealth)                             | int(30)          |         |
+[maxhealth](#maxhealth)                             | int(30)          | 0       |
+[mana](#mana)                                       | int(30)          | 0       |
+[scale](#scale)                                     | float(0)         | 0       |
+[npcflags](#npcflags)                               | int(30)          | 0       |
+[attacktime](#attacktime)                           | int(30)          | 0       |
+[attack_school](#attack_school)                     | tinyint(1)       | 0       |
+[mindamage](#mindamage)                             | float(0)         | 0       |
+[maxdamage](#maxdamage)                             | float(0)         | 0       |
+[can_ranged](#can_ranged)                           | int(11)          | 0       |
+[rangedattacktime](#rangedattacktime)               | int(30)          | 0       |
+[rangedmindamage](#rangedmindamage)                 | float(0)         | 0       |
+[rangedmaxdamage](#rangedmaxdamage)                 | float(0)         | 0       |
+[respawntime](#respawntime)                         | int(30)          | 0       |
+[armor](#armor)                                     | mediumint(10)    | 0       |
+[resistance1](#resistance1)                         | smallint(5)      | 0       | Holy resistance.
+[resistance2](#resistance2)                         | smallint(5)      | 0       | Fire resistance.
+[resistance3](#resistance3)                         | smallint(5)      | 0       | Nature resistance.
+[resistance4](#resistance4)                         | smallint(5)      | 0       | Frost resistance.
+[resistance5](#resistance5)                         | smallint(5)      | 0       | Shadow resistance.
+[resistance6](#resistance6)                         | smallint(5)      | 0       | Arcane resistance.
+[combat_reach](#combat_reach)                       | float(0)         | 1       |
+[bounding_radius](#bounding_radius)                 | float(0)         | 1       |
+[auras](#auras)                                     | longtext(0)      |         |
+[boss](#boss)                                       | int(11)          | 0       |
+[money](#money)                                     | int(30)          | 0       |
+[isTriggerNpc](#istriggernpc)                       | smallint(5)      | 0       |
+[walk_speed](#walk_speed)                           | float(0)         | 2.5     |
+[run_speed](#run_speed)                             | float(0)         | 8       |
+[fly_speed](#fly_speed)                             | float(0)         | 14      |
+[extra_a9_flags](#extra_a9_flags)                   | int(30)          | 0       |
+[spell1](#spells_1_8)                               | int(10)          | 0       |
+[spell2](#spells_1_8)                               | int(10)          | 0       |
+[spell3](#spells_1_8)                               | int(10)          | 0       |
+[spell4](#spells_1_8)                               | int(10)          | 0       |
+[spell5](#spells_1_8)                               | int(10)          | 0       |
+[spell6](#spells_1_8)                               | int(10)          | 0       |
+[spell7](#spells_1_8)                               | int(10)          | 0       |
+[spell8](#spells_1_8)                               | int(10)          | 0       |
+[spell_flags](#spell_flags)                         | int(30)          | 0       |
+[modImmunities](#modimmunities)                     | int(30)          | 0       |
+[isTrainingDummy](#istrainingdummy)                 | int(10)          | 0       |
+[guardtype](#guardtype)                             | int(10)          | 0       |
+[summonguard](#summonguard)                         | int(10)          | 0       |
+[spelldataid](#spelldataid)                         | int(10)          | 0       |
+[vehicleid](#vehicleid)                             | int(10)          | 0       |
+[rooted](#rooted)                                   | int(10)          | 0       |
+[questitem1](#questitems_1_6)                       | int(11)          | 0       |
+[questitem2](#questitems_1_6)                       | int(11)          | 0       |
+[questitem3](#questitems_1_6)                       | int(11)          | 0       |
+[questitem4](#questitems_1_6)                       | int(11)          | 0       |
+[questitem5](#questitems_1_6)                       | int(11)          | 0       |
+[questitem6](#questitems_1_6)                       | int(11)          | 0       |
+[waypointid](#waypointid)                           | int(10)          | 0       |
+[gossipId](#gossipId)                               | int unsigned     | 0       |
 
 ### entry
 
 The unique entry ID of the creature.
 
-### build
+### expansion
 
-Build number to determine if the data is for our current compiled version.
+Expansion the row is valid from, see [Expansions](/Wiki/docs/docs_dev/clientversions/#expansions "Client versions"). The server loads, for every entry, the row with the highest expansion that does not exceed its own, so a row is only needed where the data differs from the previous expansion.
 
 ### killcredit_1
 

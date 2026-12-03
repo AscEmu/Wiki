@@ -10,18 +10,18 @@ This table contains the custom applied items for new created players.
 
 ## Structure
 
-Field               | Type          | Default | Comment
-------------------- | ------------- | ------- | -------
-[build](#build)     | smallint(6)   | 12340   | key
-[race](#race)       | smallint(6)   | 0       | key
-[class](#class)     | smallint(6)   | 0       | key
-[protoid](#protoid) | mediumint(10) | 0       |        
-[slotid](#slotid)   | tinyint(3)    | 0       |        
-[amount](#amount)   | tinymint(3)   | 0       |        
+Field                   | Type             | Default | Comment
+----------------------- | ---------------- | ------- | -------
+[expansion](#expansion) | tinyint unsigned | 3       | key
+[race](#race)           | smallint(6)      | 0       | key
+[class](#class)         | smallint(6)      | 0       | key
+[protoid](#protoid)     | mediumint(10)    | 0       |
+[slotid](#slotid)       | tinyint(3)       | 0       |
+[amount](#amount)       | tinymint(3)      | 0       |
 
-### build
+### expansion
 
-Build number used by AE to determine if the data is for our current compiled version.
+Expansion the row is valid for, see [Expansions](/Wiki/docs/docs_dev/clientversions/#expansions "Client versions"). The server loads only the rows of its own expansion.
 
 ### race
 

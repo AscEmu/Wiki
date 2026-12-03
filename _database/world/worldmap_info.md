@@ -10,38 +10,38 @@ This table contains the types and settings for the different maps.
 
 ## Structure
 
-Field                                       | Type         | Default | Comment
-------------------------------------------- | ------------ | ------- | -------
-[entry](#entry)                             | int(10)      | 0       | key
-[build](#build)                             | smallint(6)  | 12340   | key
-[screenid](#screenid)                       | int(10)      | 0       |        
-[type](#type)                               | int(10)      | 0       |        
-[maxplayers](#maxplayers)                   | int(10)      | 0       |        
-[minlevel](#minlevel)                       | int(10)      | 1       |        
-[minlevel_heroic](#minlevel_heroic)         | int(10)      | 0       |        
-[repopx](#repop)                            | float(0)     | 0       |        
-[repopy](#repop)                            | float(0)     | 0       |        
-[repopz](#repop)                            | float(0)     | 0       |        
-[repopentry](#repopentry)                   | int(10)      | 0       |        
-[area_name](#area_name)                     | varchar(100) | 0       |        
-[flags](#flags)                             | int(10)      | 0       |        
-[cooldown](#cooldown)                       | int(10)      | 0       |        
-[lvl_mod_a](#lvl_mod_a)                     | int(10)      | 0       |        
-[required_quest_A](#required_quest_A)       | int(10)      | 0       |        
-[required_quest_H](#required_quest_H)       | int(10)      | 0       |        
-[required_item](#required_item)             | int(10)      | 0       |        
-[heroic_keyid_1](#heroic_keyid_1)           | int(30)      | 0       |        
-[heroic_keyid_2](#heroic_keyid_2)           | int(30)      | 0       |        
-[viewingDistance](#viewingDistance)         | float(0)     | 80      |        
-[required_checkpoint](#required_checkpoint) | int(30)      | 0       |        
+Field                                       | Type             | Default | Comment
+------------------------------------------- | ---------------- | ------- | -------
+[entry](#entry)                             | int(10)          | 0       | key
+[expansion](#expansion)                     | tinyint unsigned | 3       | key
+[screenid](#screenid)                       | int(10)          | 0       |
+[type](#type)                               | int(10)          | 0       |
+[maxplayers](#maxplayers)                   | int(10)          | 0       |
+[minlevel](#minlevel)                       | int(10)          | 1       |
+[minlevel_heroic](#minlevel_heroic)         | int(10)          | 0       |
+[repopx](#repop)                            | float(0)         | 0       |
+[repopy](#repop)                            | float(0)         | 0       |
+[repopz](#repop)                            | float(0)         | 0       |
+[repopentry](#repopentry)                   | int(10)          | 0       |
+[area_name](#area_name)                     | varchar(100)     | 0       |
+[flags](#flags)                             | int(10)          | 0       |
+[cooldown](#cooldown)                       | int(10)          | 0       |
+[lvl_mod_a](#lvl_mod_a)                     | int(10)          | 0       |
+[required_quest_A](#required_quest_A)       | int(10)          | 0       |
+[required_quest_H](#required_quest_H)       | int(10)          | 0       |
+[required_item](#required_item)             | int(10)          | 0       |
+[heroic_keyid_1](#heroic_keyid_1)           | int(30)          | 0       |
+[heroic_keyid_2](#heroic_keyid_2)           | int(30)          | 0       |
+[viewingDistance](#viewingDistance)         | float(0)         | 80      |
+[required_checkpoint](#required_checkpoint) | int(30)          | 0       |
 
 ### entry
 
 The map ID of the entrance.
 
-### build
+### expansion
 
-Build number to determine if the data is for our current compiled version.
+Expansion the row is valid from, see [Expansions](/Wiki/docs/docs_dev/clientversions/#expansions "Client versions"). The server loads, for every entry, the row with the highest expansion that does not exceed its own, so a row is only needed where the data differs from the previous expansion.
 
 ### screenid
 

@@ -10,26 +10,37 @@ This table defines spell rank chains. Single spell can only be part of one rank 
 
 ## Structure
 
-Field                                                                       | Type         | Default | Comment
---------------------------------------------------------------------------- | ------------ | ------- | -------
-[spell_id](#spell_id)                                                       | int(10)      | 0       |        
-[min_build](#min_build)                                                     | int(10)      | 12340   | key
-[max_build](#max_build)                                                     | int(10)      | 12340   |        
-[first_spell](#first_spell)                                                 | int(10)      | 0       | key
-[rank](#rank)                                                               | tinyint(3)   | 0       | key
-[comment](#comment)                                                         | varchar(50)  | ""      |        
+Field                                                                       | Type             | Default | Comment
+--------------------------------------------------------------------------- | ---------------- | ------- | -------
+[spell_id](#spell_id)                                                       | int(10)          | 0       |
+[min_expansion](#min_expansion)                                             | tinyint unsigned | 3       | key
+[max_expansion](#max_expansion)                                             | tinyint unsigned | 3       |
+[first_spell](#first_spell)                                                 | int(10)          | 0       | key
+[rank](#rank)                                                               | tinyint(3)       | 0       | key
+[comment](#comment)                                                         | varchar(50)      | ""      |
+[timeline_mask](#timeline_mask)                                             | tinyint unsigned | 1       | key
 
 ### spell_id
 
 The spell entry ID.
 
-### min_build
+### min_expansion
 
-Build version this spell entry was introduced to rank chain.
+First expansion the row is valid for, counted inside the timeline (see [Expansions](/Wiki/docs/docs_dev/clientversions/#expansions "Client versions")). A row is used when the expansion of the server lies between **min_expansion** and **max_expansion** and **timeline_mask** contains its timeline.
 
-### max_build
+### max_expansion
 
-Max build version this spell entry is valid for in rank chain.
+Last expansion the row is valid for.
+
+### timeline_mask
+
+The timelines the row is valid for, the values can be added.
+
+<pre>
+1 = main timeline (Vanilla ... Midnight)
+2 = classic timeline (Classic Era ... MoP Classic)
+4 = WoW Forever
+</pre>
 
 ### first_spell
 

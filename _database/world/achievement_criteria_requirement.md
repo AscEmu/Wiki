@@ -6,30 +6,41 @@ layout: single_markdown
 ---
 
 # achievement_criteria_requirement
-This table contains requirements of achievement criteria that the client data does not carry (WotLK and Cata). A criteria only counts an event when all of its rows hold. The client data of 5.x and later brings its own conditions, the table has no rows for these builds.
+This table contains requirements of achievement criteria that the client data does not carry (WotLK and Cata). A criteria only counts an event when all of its rows hold. The client data of 5.x and later brings its own conditions, the table has no rows for these expansions.
 
 ## Structure
 
-Field                       | Type             | Default | Comment
---------------------------- | ---------------- | ------- | -------
-[criteria_id](#criteria_id) | int unsigned     | 0       | key
-[min_build](#min_build)     | int unsigned     | 0       | key
-[max_build](#max_build)     | int unsigned     | 0       |
-[requirement](#requirement) | tinyint unsigned | 0       | key
-[param1](#param1)           | int unsigned     | 0       |
-[param2](#param2)           | int unsigned     | 0       |
+Field                           | Type             | Default | Comment
+------------------------------- | ---------------- | ------- | -------
+[criteria_id](#criteria_id)     | int unsigned     | 0       | key
+[min_expansion](#min_expansion) | tinyint unsigned | 1       | key
+[max_expansion](#max_expansion) | tinyint unsigned | 12      |
+[requirement](#requirement)     | tinyint unsigned | 0       | key
+[param1](#param1)               | int unsigned     | 0       |
+[param2](#param2)               | int unsigned     | 0       |
+[timeline_mask](#timeline_mask) | tinyint unsigned | 1       | key
 
 ### criteria_id
 
 The criteria id from the client data (Achievement_Criteria). Rows of criteria the client data of the server does not know are skipped.
 
-### min_build
+### min_expansion
 
-The lowest client build the row is used for.
+First expansion the row is valid for, counted inside the timeline (see [Expansions](/Wiki/docs/docs_dev/clientversions/#expansions "Client versions")). A row is used when the expansion of the server lies between **min_expansion** and **max_expansion** and **timeline_mask** contains its timeline.
 
-### max_build
+### max_expansion
 
-The highest client build the row is used for.
+Last expansion the row is valid for.
+
+### timeline_mask
+
+The timelines the row is valid for, the values can be added.
+
+<pre>
+1 = main timeline (Vanilla ... Midnight)
+2 = classic timeline (Classic Era ... MoP Classic)
+4 = WoW Forever
+</pre>
 
 ### requirement
 

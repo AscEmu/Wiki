@@ -13,7 +13,7 @@ This table stores currency rewards for quests. It is used for Cata+ quest data.
 Field                                                       | Type              | Default | Comment
 ----------------------------------------------------------- | ----------------- | ------- | -------
 [entry](#entry)                                             | int unsigned      | 0       |
-[build](#build)                                             | smallint          | 12340   |
+[expansion](#expansion)                                     | tinyint unsigned  | 3       |
 [RewardCurrencyId1](#rewardcurrencyid1)                     | int unsigned      | 0       |
 [RewardCurrencyId2](#rewardcurrencyid2)                     | int unsigned      | 0       |
 [RewardCurrencyId3](#rewardcurrencyid3)                     | int unsigned      | 0       |
@@ -27,11 +27,11 @@ Field                                                       | Type              
 
 The quest entry ID from the [quest_properties](/Wiki/database/world/quest_properties/ "Quest properties") table.
 
-### build
+### expansion
 
-The client build for which the quest currency reward data applies.
+The expansion for which the quest currency reward data applies, see [Expansions](/Wiki/docs/docs_dev/clientversions/#expansions "Client versions").
 
-The loader selects the highest available build that is less than or equal to the current server build.
+The loader selects the highest available expansion that is less than or equal to the expansion of the server.
 
 ### RewardCurrencyId1
 

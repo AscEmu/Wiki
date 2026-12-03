@@ -10,17 +10,17 @@ This table contains the spells for new created players to cast on.
 
 ## Structure
 
-Field                       | Type          | Default | Comment
---------------------------- | ------------- | ------- | -------
-[build](#build)             | smallint(6)   | 12340   | key
-[raceMask](#raceMask)       | int()         | 0       | key
-[classMask](#classMask)     | int()         | 0       | key
-[spellid](#spellid)         | mediumint(10) | 0       |        
-[note](#note)               | VARCHAR(200)  | 0       | 
+Field                       | Type             | Default | Comment
+--------------------------- | ---------------- | ------- | -------
+[expansion](#expansion)     | tinyint unsigned | 5       | key
+[raceMask](#raceMask)       | int()            | 0       | key
+[classMask](#classMask)     | int()            | 0       | key
+[spellid](#spellid)         | mediumint(10)    | 0       |
+[note](#note)               | VARCHAR(200)     | 0       |
 
-### build
+### expansion
 
-Build number used by AE to determine if the data is for our current compiled version.
+Expansion the row is valid from, see [Expansions](/Wiki/docs/docs_dev/clientversions/#expansions "Client versions"). The server loads the rows of the highest expansion that does not exceed its own, the spells of that expansion are taken as a whole.
 
 ### raceMask
 

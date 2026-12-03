@@ -411,19 +411,19 @@ The value determines which client version the server communicates with. If the v
 
 Value    | Expansion                    |
 -------- | ---------------------------- |
-0        | Classic                      |
-1        | TBC                          |
-2        | WotLK                        |
-3        | Cata                         |
-4        | MoP                          |
-5        | WoD                          |
-6        | Legion                       |
-7        | BfA                          |
-8        | Shadowlands                  |
-9        | Dragonflight                 |
-10       | TWW                          |
-11       | Midnight                     |
-F        | Forever                      |
+1        | Vanilla                      |
+2        | TBC                          |
+3        | WotLK                        |
+4        | Cata                         |
+5        | MoP                          |
+6        | WoD                          |
+7        | Legion                       |
+8        | BfA                          |
+9        | Shadowlands                  |
+10       | Dragonflight                 |
+11       | TWW                          |
+12       | Midnight                     |
+100      | Forever                      |
 
 How each client version finds the server, from realmlist.wtf to the launchers of the Battle.net clients, is described in the [Client Guide](/Wiki/docs/installation/client/).
 {: .info }

@@ -8,6 +8,43 @@ position: 1
 # Clientversions
 This table contains the information about client patch versions
 
+## Expansions
+
+Every expansion has a number. **ClientVersion** in world.conf selects the expansion a world server runs (1 to 12 and 100), the world database binds its rows to an expansion with the same numbers.
+
+Number | Expansion      | Client build | Timeline | In timeline
+------ | -------------- | ------------ | -------- | -----------
+1      | Vanilla        | 5875         | main     | 1
+2      | TBC            | 8606         | main     | 2
+3      | WotLK          | 12340        | main     | 3
+4      | Cata           | 15595        | main     | 4
+5      | MoP            | 18414        | main     | 5
+6      | WoD            | 21742        | main     | 6
+7      | Legion         | 26972        | main     | 7
+8      | BfA            | 35662        | main     | 8
+9      | Shadowlands    | 45745        | main     | 9
+10     | Dragonflight   | 55664        | main     | 10
+11     | The War Within | 65299        | main     | 11
+12     | Midnight       | 70783        | main     | 12
+50     | Classic Era    |              | classic  | 1
+51     | TBC Classic    |              | classic  | 2
+52     | WotLK Classic  |              | classic  | 3
+53     | Cata Classic   |              | classic  | 4
+54     | MoP Classic    |              | classic  | 5
+100    | WoW Forever    | 71139        | forever  | 1
+
+### Database columns
+
+Tables with one row per entry and expansion carry the number in **expansion**. The server loads the row with the highest number that does not exceed its own. A server of the main timeline reads the rows from 1 on, a server of the classic timeline the rows from 50 on, WoW Forever all rows up to 100.
+
+Tables with a range carry **min_expansion**, **max_expansion** and **timeline_mask**. The range counts inside the timeline (column **In timeline**), the mask names the timelines the row is valid for, the values can be added. A row is loaded when the position of the server in its timeline lies in the range and its timeline is set in the mask.
+
+<pre>
+1 = main
+2 = classic
+4 = forever
+</pre>
+
 ## Patches
 
 patch      | date       | client_build | interface | comment                  

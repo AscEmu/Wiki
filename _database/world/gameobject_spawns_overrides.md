@@ -10,26 +10,37 @@ This table contains data which differ from the gameobject_properties table to ov
 
 ## Structure
 
-Field                                   | Type          | Default | Comment 
---------------------------------------- | ------------- | ------- | --------
-[id](#id)                               | int(11)       |         | key, auto
-[min_build](#min_build)                 | smallint(6)   | 12340   | key
-[max_build](#max_build)                 | smallint(6)   | 12340   |
-[scale](#scale)                         | float(0)      | 0       |
-[faction](#faction)                     | int(10)       | 0       |
-[flags](#flags)                         | int(10)       | 0       |
+Field                                   | Type             | Default | Comment
+--------------------------------------- | ---------------- | ------- | ---------
+[id](#id)                               | int(11)          |         | key, auto
+[min_expansion](#min_expansion)         | tinyint unsigned | 3       | key
+[max_expansion](#max_expansion)         | tinyint unsigned | 3       |
+[scale](#scale)                         | float(0)         | 0       |
+[faction](#faction)                     | int(10)          | 0       |
+[flags](#flags)                         | int(10)          | 0       |
+[timeline_mask](#timeline_mask)         | tinyint unsigned | 1       | key
 
 ### id
 
 spawnID to a matching gameobject_spawns entry.
 
-### min_build
+### min_expansion
 
-Build number this spawn was introduced.
+First expansion the row is valid for, counted inside the timeline (see [Expansions](/Wiki/docs/docs_dev/clientversions/#expansions "Client versions")). A row is used when the expansion of the server lies between **min_expansion** and **max_expansion** and **timeline_mask** contains its timeline.
 
-### max_build
+### max_expansion
 
-Max Build number this spawn is valid for.
+Last expansion the row is valid for.
+
+### timeline_mask
+
+The timelines the row is valid for, the values can be added.
+
+<pre>
+1 = main timeline (Vanilla ... Midnight)
+2 = classic timeline (Classic Era ... MoP Classic)
+4 = WoW Forever
+</pre>
 
 ### scale
 
