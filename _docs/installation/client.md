@@ -87,6 +87,12 @@ The Midnight client (12.1.5) is started with the [Burralis Game Launcher](https:
 
 ### AscEmu Launcher
 
+The AscEmu Launcher is the native launcher for the World of Warcraft: Forever client. It supports the live and beta clients and applies the required Forever connection changes at runtime.
+
+For installation, build instructions, supported client builds, configuration, and server certificate setup, see the [AscEmu Launcher documentation](https://github.com/AscEmu/AscEmu/blob/master/dep/launcher/README.md).
+
+### AscEmu Launcher
+
 The AscEmu Launcher is the native launcher included in the AscEmu repository specifically for the **World of Warcraft: Forever** client. Its source code and build scripts are located in [`dep/launcher`](https://github.com/AscEmu/AscEmu/tree/master/dep/launcher).
 
 The launcher supports the Forever client builds **69893–71139**. It can start either the live client or the beta client:
