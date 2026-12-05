@@ -6,7 +6,7 @@
     <title>{% if page.title %}{{ page.title }} · {% endif %}AscEmu Wiki</title>
     <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}AscEmu Wiki: install, configure and develop the AscEmu World of Warcraft server emulator.{% endif %}">
     <meta name="author" content="AscEmu Team">
-    {% assign github_repository = site.github.repository_nwo | default: "schnek/Wiki" %}
+    {% assign github_repository = site.github.repository_nwo %}
     {% if site.github.repository_nwo != "AscEmu/Wiki" %}<meta name="robots" content="noindex, nofollow">{% endif %}
     <meta name="theme-color" content="#0f0c0a">
     <link rel="icon" href="/Wiki/images/favicon.ico" sizes="48x48">
