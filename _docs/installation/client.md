@@ -87,6 +87,5 @@ The Midnight client (12.1.5) is started with the [Burralis Game Launcher](https:
 
 ### AscEmu Launcher
 
-The AscEmu Launcher is the native launcher for **Forever** client. It supports the live and beta clients and applies the required Forever connection changes at runtime.
-
+The AscEmu Launcher is the native launcher for **Forever** client. It supports the live and beta clients and applies the required Forever connection changes at runtime.<br />
 For installation, build instructions, supported client builds, configuration, and server certificate setup, see the [AscEmu Launcher documentation](https://github.com/AscEmu/AscEmu/blob/master/dep/launcher/README.md).
