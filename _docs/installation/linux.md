@@ -439,7 +439,7 @@ chmod a+x world
 ```
 
 That's it! You should now have a fully functioning copy of AscEmu.<br />
-When you first time run the binaries your databases are automatically populated and updated to latest version. This process is fully automated. You can read about it [more here.](/Wiki/database/auto_update/)
+When you first time run the binaries your databases are automatically populated and updated to latest version. This process is fully automated. You can read about it ![github.svg](/Wiki/images/mark-github.svg) [more here](/Wiki/database/auto_update/).
 
 Applying especially world database or some large updates can take some time.
 {: .info }
