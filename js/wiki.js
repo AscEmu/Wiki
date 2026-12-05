@@ -193,7 +193,7 @@
     });
     var toc = document.getElementById('wk-toc');
     var layout = document.getElementById('wk-layout');
-    if (!toc || heads.length < 3) {
+    if (!toc || heads.length === 0) {
         if (layout) layout.classList.add('no-toc');
         return;
     }
