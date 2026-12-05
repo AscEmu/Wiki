@@ -198,6 +198,16 @@
         return;
     }
     var list = toc.querySelector('ul');
+    var tocToggle = document.getElementById('wk-toc-toggle');
+    var tocReopen = document.getElementById('wk-toc-reopen');
+    var setTocOpen = function (open) {
+        toc.hidden = !open;
+        if (layout) layout.classList.toggle('toc-closed', !open);
+        if (tocReopen) tocReopen.hidden = open;
+        if (tocReopen) tocReopen.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    if (tocToggle) tocToggle.addEventListener('click', function () { setTocOpen(false); });
+    if (tocReopen) tocReopen.addEventListener('click', function () { setTocOpen(true); });
     var links = [];
     Array.prototype.forEach.call(heads, function (h) {
         var li = document.createElement('li');
