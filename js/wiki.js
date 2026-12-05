@@ -199,14 +199,20 @@
     }
     var list = toc.querySelector('ul');
     var tocToggle = document.getElementById('wk-toc-toggle');
-    var tocReopen = document.getElementById('wk-toc-reopen');
     var setTocVisible = function (visible) {
         toc.hidden = !visible;
         layout.classList.toggle('wide-layout', !visible);
-        tocReopen.hidden = visible;
+        if (tocToggle) {
+            tocToggle.textContent = visible ? '−' : '+';
+            tocToggle.setAttribute('aria-expanded', visible ? 'true' : 'false');
+            tocToggle.setAttribute('aria-label', visible ? 'Hide page contents' : 'Show page contents');
+            tocToggle.setAttribute('title', visible ? 'Hide page contents' : 'Show page contents');
+        }
     };
-    if (tocToggle) tocToggle.addEventListener('click', function () { setTocVisible(false); });
-    if (tocReopen) tocReopen.addEventListener('click', function () { setTocVisible(true); });
+    if (tocToggle) {
+        tocToggle.hidden = false;
+        tocToggle.addEventListener('click', function () { setTocVisible(toc.hidden); });
+    }
     var links = [];
     Array.prototype.forEach.call(heads, function (h) {
         var li = document.createElement('li');
