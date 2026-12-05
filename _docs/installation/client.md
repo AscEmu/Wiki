@@ -83,90 +83,10 @@ AscEmu signs the world connection with the same keys as the launcher expects, so
 
 ### Burralis Game Launcher
 
-The Midnight client (12.1.5) is started with the [Burralis Game Launcher](https://github.com/Burralis/Game-Launcher) pointed at your logonserver. The launcher needs a TLS certificate that is valid for the Battle.net host name it connects to; a self-signed certificate for 127.0.0.1 is enough for a local server. The portal setting of Config.wtf is handled by the launcher.
+The Midnight client (12.1.5) is started with the [Burralis Game Launcher](https://github.com/Burralis/) pointed at your logonserver. The launcher needs a TLS certificate that is valid for the Battle.net host name it connects to; a self-signed certificate for 127.0.0.1 is enough for a local server. The portal setting of Config.wtf is handled by the launcher.
 
 ### AscEmu Launcher
 
-The AscEmu Launcher is the native launcher for the World of Warcraft: Forever client. It supports the live and beta clients and applies the required Forever connection changes at runtime.
+The AscEmu Launcher is the native launcher for **Forever** client. It supports the live and beta clients and applies the required Forever connection changes at runtime.
 
 For installation, build instructions, supported client builds, configuration, and server certificate setup, see the [AscEmu Launcher documentation](https://github.com/AscEmu/AscEmu/blob/master/dep/launcher/README.md).
-
-### AscEmu Launcher
-
-The AscEmu Launcher is the native launcher included in the AscEmu repository specifically for the **World of Warcraft: Forever** client. Its source code and build scripts are located in [`dep/launcher`](https://github.com/AscEmu/AscEmu/tree/master/dep/launcher).
-
-The launcher supports the Forever client builds **69893–71139**. It can start either the live client or the beta client:
-
-- Live client: `Wow.exe` in the `_forever_` directory.
-- Beta client: `WowB.exe` in the `_classic_beta_` directory.
-
-#### Installation
-
-Build or publish the launcher, then copy **AscEmu Launcher.exe** into the same directory as the client executable. The launcher always starts the executable in its own directory; it does not ask you to browse for a game installation.
-
-The expected live-client layout is:
-
-```text
-_forever_/
-  Wow.exe
-  AscEmu Launcher.exe
-  WTF/
-    Config.wtf
-```
-
-The beta client uses the same layout with `WowB.exe` in `_classic_beta_`.
-
-#### Building the launcher
-
-Build requirements:
-
-- Windows 10/11 x64
-- CMake 3.24 or newer
-- .NET 8 SDK
-- Visual Studio 18 2026 with CMake tools (recommended)
-
-Open a Visual Studio Developer Command Prompt, switch to `dep/launcher` in the AscEmu source tree, and run:
-
-```bat
-configure.bat
-build.bat
-publish.bat
-```
-
-The standalone launcher is published to:
-
-```text
-build\publish\ascemu_launcher\
-```
-
-The launcher can also be published from the AscEmu root build using the `ascemu_launcher_publish` CMake target.
-
-#### Portal and certificate configuration
-
-The launcher writes the configured Battle.net portal to `WTF/Config.wtf` and starts the client with `-config Config.wtf`. By default, it uses:
-
-```text
-bnet.ascemu.local:1119
-```
-
-You can override the settings by placing `launcher.json` next to **AscEmu Launcher.exe**. The example configuration is available as [`launcher.example.json`](https://github.com/AscEmu/AscEmu/blob/master/dep/launcher/launcher.example.json):
-
-```json
-{
-  "Portal": "bnet.ascemu.local:1119",
-  "ClearCacheBeforeLaunch": true,
-  "PlayPatchSound": true,
-  "ServerAddress": "127.0.0.1",
-  "AutoConfigureHosts": true
-}
-```
-
-If the portal host name does not resolve, the launcher can add it to the Windows hosts file, mapping it to **ServerAddress** (by default `127.0.0.1`). This operation requests administrator permission through UAC. Set **AutoConfigureHosts** to `false` if you want to manage the hosts entry yourself.
-
-The logonserver certificate must contain the configured portal host name in **TLS HostNames** in logon.conf, and its root certificate must be trusted in the Windows machine certificate store. For a remote server, set **ServerAddress** to the server address or configure name resolution yourself.
-
-The launcher checks Battle.net service availability periodically and enables **PLAY** only when the client executable is present, the Forever build is supported, and the service is reachable. Diagnostics are written to:
-
-```text
-%LOCALAPPDATA%\AscEmu\Launcher\launcher.log
-```

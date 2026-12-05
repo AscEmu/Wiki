@@ -1,7 +1,7 @@
 ---
 title: Comments
 type: mysqlstandard
-layout: single_markdown_in_list
+layout: single_markdown
 position: 2
 ---
 # Comments/Description

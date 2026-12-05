@@ -1,7 +1,7 @@
 ---
 title: Naming
 type: mysqlstandard
-layout: single_markdown_in_list
+layout: single_markdown
 position: 1
 ---
 # File naming
