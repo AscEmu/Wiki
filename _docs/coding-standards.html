@@ -2,7 +2,7 @@
 layout: default
 ---
 
-{% assign github_repository = site.github.repository_nwo | default: "schnek/Wiki" %}
+{% assign github_repository = site.github.repository_nwo %}
 {% assign sorted_docs = site.docs | sort: 'position' %}
 {% for emu in sorted_docs %}
     {% if emu.type != 'codingstandard' %}
