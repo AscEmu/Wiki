@@ -229,7 +229,7 @@ quit
 
 ### World Database
 
-AscEmu supports only OneDB world database which is maintained by AscEmu team. OneDB, as the name suggests, has all versions packed into a single database. ![github.svg](/Wiki/images/mark-github.svg) [Link to Github](https://github.com/AscEmu/OneDB/).
+AscEmu supports only ![github.svg](/Wiki/images/mark-github.svg) [OneDB](https://github.com/AscEmu/OneDB/) world database which is maintained by AscEmu team. OneDB as the name suggests, has all versions packed into a single database.
 {: .info }
 
 First, switch back to your installer folder and use git to clone the OneDB repository.
