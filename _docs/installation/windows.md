@@ -22,7 +22,7 @@ layout: single_markdown
 
 ### Helpful Program
 
-* [Notepad++](https://notepad-plus-plus.org/download/)
+* [Notepad++](https://notepad-plus-plus.org/downloads/)
 * [HeidiSQL](https://www.heidisql.com/download.php/)
 * [TortoiseGit](https://tortoisegit.org/)
 * [MySQL Notifier](https://downloads.mysql.com/archives/notifier/)
