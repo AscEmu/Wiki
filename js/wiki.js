@@ -199,19 +199,21 @@
     }
     var list = toc.querySelector('ul');
     var tocToggle = document.getElementById('wk-toc-toggle');
+    var tocVisible = true;
     var setTocVisible = function (visible) {
-        toc.hidden = !visible;
-        layout.classList.toggle('wide-layout', !visible);
+        tocVisible = visible;
+        toc.hidden = !tocVisible;
+        layout.classList.toggle('wide-layout', !tocVisible);
         if (tocToggle) {
-            tocToggle.textContent = visible ? '−' : '+';
-            tocToggle.setAttribute('aria-expanded', visible ? 'true' : 'false');
-            tocToggle.setAttribute('aria-label', visible ? 'Hide page contents' : 'Show page contents');
-            tocToggle.setAttribute('title', visible ? 'Hide page contents' : 'Show page contents');
+            tocToggle.hidden = false;
+            tocToggle.textContent = tocVisible ? '−' : '+';
+            tocToggle.setAttribute('aria-expanded', tocVisible ? 'true' : 'false');
+            tocToggle.setAttribute('aria-label', tocVisible ? 'Hide page contents' : 'Show page contents');
+            tocToggle.setAttribute('title', tocVisible ? 'Hide page contents' : 'Show page contents');
         }
     };
     if (tocToggle) {
-        tocToggle.hidden = false;
-        tocToggle.addEventListener('click', function () { setTocVisible(toc.hidden); });
+        tocToggle.addEventListener('click', function () { setTocVisible(!tocVisible); });
     }
     var links = [];
     Array.prototype.forEach.call(heads, function (h) {
