@@ -743,9 +743,9 @@ html.ae-xp-wipe::view-transition-old(ae-wipe-line) { display: none; }
 .wk-toc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; }
 .wk-toc h2 { margin: 0; font: 600 15px/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--fg-dim); }
 .wk-links .wk-toc-toggle {
-    display: inline-grid; place-items: center; flex: none; min-width: 30px; height: 30px; padding: 0 8px;
+    display: inline-grid; place-items: center; flex: none; width: 20px; min-width: 20px; height: 20px; padding: 0;
     border: 1px solid var(--line); border-radius: 3px; background: var(--sunk); color: var(--accent-hi);
-    font: 600 18px/1 var(--font-body); cursor: pointer;
+    font: 600 16px/1 var(--font-body); cursor: pointer;
 }
 .wk-links .wk-toc-toggle:hover { border-color: var(--accent); color: var(--fg); background: rgba(var(--grid), .08); }
 .wk-links .wk-toc-toggle[hidden] { display: none; }
