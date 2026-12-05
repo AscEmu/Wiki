@@ -740,7 +740,16 @@ html.ae-xp-wipe::view-transition-old(ae-wipe-line) { display: none; }
     box-shadow: none;
 }
 .wk-toc[hidden] { display: none; }
-.wk-toc h2 { margin: 0 0 8px; font: 600 15px/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--fg-dim); }
+.wk-toc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; }
+.wk-toc h2 { margin: 0; font: 600 15px/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--fg-dim); }
+.wk-links .wk-toc-toggle {
+    display: inline-grid; place-items: center; flex: none; width: 20px; min-width: 20px; height: 20px; padding: 0;
+    border: 1px solid var(--line); border-radius: 3px; background: var(--sunk); color: var(--accent-hi);
+    font: 600 16px/1 var(--font-body); cursor: pointer;
+}
+.wk-links .wk-toc-toggle:hover { border-color: var(--accent); color: var(--fg); background: rgba(var(--grid), .08); }
+.wk-links .wk-toc-toggle[hidden] { display: none; }
+.wk-layout.wide-layout { grid-template-columns: 290px minmax(0, 1fr); }
 .wk-toc ul { list-style: none; margin: 0; padding: 0; }
 .wk-toc li.lvl-3 { padding-left: 12px; }
 .wk-toc a { display: block; padding: 3px 0 3px 8px; color: var(--fg-dim); border-left: 2px solid transparent; line-height: 1.4; }

@@ -1,12 +1,14 @@
 ---
 layout: default
+edit_parts: true
 ---
 
+{% assign github_repository = site.github.repository_nwo %}
 {% assign sorted_docs = site.docs | sort: 'position' %}
 {% for emu in sorted_docs %}
     {% if emu.type != 'mysqlstandard' %}
         {% continue %}
     {% endif %}
-    <p class="wk-part-edit"><a target="_blank" rel="noopener" href="https://github.com/AscEmu/Wiki/edit/master/{{ packets.path }}">Edit this part on GitHub</a></p>
+    <p class="wk-part-edit"><a target="_blank" rel="noopener" href="https://github.com/{{ github_repository }}/edit/master/{{ emu.path }}">Edit this part on GitHub</a></p>
     {{ emu.content | markdownify }}
 {% endfor %}

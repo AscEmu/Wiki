@@ -6,6 +6,7 @@
     <title>{% if page.title %}{{ page.title }} · {% endif %}AscEmu Wiki</title>
     <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}AscEmu Wiki: install, configure and develop the AscEmu World of Warcraft server emulator.{% endif %}">
     <meta name="author" content="AscEmu Team">
+    {% assign github_repository = site.github.repository_nwo %}
     {% if site.github.repository_nwo != "AscEmu/Wiki" %}<meta name="robots" content="noindex, nofollow">{% endif %}
     <meta name="theme-color" content="#0f0c0a">
     <link rel="icon" href="/Wiki/images/favicon.ico" sizes="48x48">
@@ -69,6 +70,7 @@
                         <span class="ae-mode-track"><span class="ae-mode-thumb"></span></span>
                         <svg class="ae-mode-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
                     </button>
+                    <button type="button" class="wk-toc-toggle" id="wk-toc-toggle" aria-expanded="true" aria-controls="wk-toc" aria-label="Hide page contents" title="Hide page contents">−</button>
                 </nav>
             </div>
         </header>
@@ -82,14 +84,20 @@
                     {{ content }}
                 </article>
                 <footer class="wk-pagefoot">
-                    <a target="_blank" rel="noopener" href="https://github.com/AscEmu/Wiki/edit/master/{{ page.path }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25ZM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83Z"/></svg>Improve this page on GitHub</a>
+                    {% if page.edit_parts %}
+                    <span>This page consists of multiple files. Use “Edit this part on GitHub” above the relevant section.</span>
+                    {% else %}
+                    <a target="_blank" rel="noopener" href="https://github.com/{{ github_repository }}/edit/master/{{ page.path }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25ZM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83Z"/></svg>Improve this page on GitHub</a>
+                    {% endif %}
                     <a target="_blank" rel="noopener" href="https://github.com/AscEmu/Wiki/issues">Report a problem</a>
                 </footer>
             </main>
 
             <aside class="ae-panel wk-toc" id="wk-toc" aria-label="On this page" hidden>
-                <h2>On this page</h2>
-                <ul></ul>
+                <div class="wk-toc-head">
+                    <h2>On this page</h2>
+                </div>
+                <ul id="wk-toc-list"></ul>
             </aside>
         </div>
 

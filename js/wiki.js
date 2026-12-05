@@ -193,11 +193,29 @@
     });
     var toc = document.getElementById('wk-toc');
     var layout = document.getElementById('wk-layout');
-    if (!toc || heads.length < 3) {
+    if (!toc || heads.length === 0) {
         if (layout) layout.classList.add('no-toc');
         return;
     }
     var list = toc.querySelector('ul');
+    var tocToggle = document.getElementById('wk-toc-toggle');
+    var tocVisible = true;
+    var setTocVisible = function (visible) {
+        tocVisible = visible;
+        toc.hidden = !tocVisible;
+        layout.classList.toggle('wide-layout', !tocVisible);
+        try { localStorage.setItem('ae-toc-visible', tocVisible ? 'true' : 'false'); } catch (e) {}
+        if (tocToggle) {
+            tocToggle.hidden = false;
+            tocToggle.textContent = tocVisible ? '−' : '+';
+            tocToggle.setAttribute('aria-expanded', tocVisible ? 'true' : 'false');
+            tocToggle.setAttribute('aria-label', tocVisible ? 'Hide page contents' : 'Show page contents');
+            tocToggle.setAttribute('title', tocVisible ? 'Hide page contents' : 'Show page contents');
+        }
+    };
+    if (tocToggle) {
+        tocToggle.addEventListener('click', function () { setTocVisible(!tocVisible); });
+    }
     var links = [];
     Array.prototype.forEach.call(heads, function (h) {
         var li = document.createElement('li');
@@ -210,6 +228,9 @@
         links.push(a);
     });
     toc.hidden = false;
+    var savedTocVisibility = null;
+    try { savedTocVisibility = localStorage.getItem('ae-toc-visible'); } catch (e) {}
+    if (savedTocVisibility === 'false') setTocVisible(false);
 
     if ('IntersectionObserver' in window) {
         var visible = {};
