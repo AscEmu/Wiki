@@ -204,6 +204,7 @@
         tocVisible = visible;
         toc.hidden = !tocVisible;
         layout.classList.toggle('wide-layout', !tocVisible);
+        try { localStorage.setItem('ae-toc-visible', tocVisible ? 'true' : 'false'); } catch (e) {}
         if (tocToggle) {
             tocToggle.hidden = false;
             tocToggle.textContent = tocVisible ? '−' : '+';
@@ -227,6 +228,9 @@
         links.push(a);
     });
     toc.hidden = false;
+    var savedTocVisibility = null;
+    try { savedTocVisibility = localStorage.getItem('ae-toc-visible'); } catch (e) {}
+    if (savedTocVisibility === 'false') setTocVisible(false);
 
     if ('IntersectionObserver' in window) {
         var visible = {};
