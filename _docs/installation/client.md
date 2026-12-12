@@ -9,20 +9,21 @@ layout: single_markdown
 
 AscEmu serves one client version per world server, selected with ASCEMU_VERSION at compile time and **ClientVersion** in world.conf. How the client finds the server depends on its generation: the old clients read a realm list, the Battle.net clients from WoD on need their login host and certificate patched into the client or a launcher that does it at runtime.
 
-Expansion       | Build  | Login        | How to connect
-:-------------: | :----: | :----------: | :-------------
-:classic:       | 5875   | realm list   | [realmlist.wtf](#realmlistwtf)
-:tbc:           | 8606   | realm list   | [realmlist.wtf](#realmlistwtf)
-:wotlk:         | 12340  | realm list   | [realmlist.wtf](#realmlistwtf)
-:cata:          | 15595  | realm list   | [Config.wtf](#configwtf): **SET realmList**
-:mop:           | 18414  | realm list   | [Config.wtf](#configwtf): **SET portal**
-:wod:           | 21742  | Battle.net   | [connection_patcher](#connection-patcher)
-:legion:        | 26972  | Battle.net   | [connection_patcher](#connection-patcher)
-:bfa:           | 35662  | Battle.net   | [connection_patcher](#connection-patcher)
-:shadowlands:   | 45745  | Battle.net   | [Arctium Launcher](#arctium-launcher)
-:dragonflight:  | 55664  | Battle.net   | [Arctium Launcher](#arctium-launcher)
-:warwithin:     | 65299  | Battle.net   | [Arctium Launcher](#arctium-launcher)
-:midnight:      | 70575  | Battle.net   | [Burralis Game Launcher](#burralis-game-launcher)
+Expansion       | Build       | Login        | How to connect
+:-------------: | :---------: | :----------: | :-------------
+:classic:       | 5875        | realm list   | [realmlist.wtf](#realmlistwtf)
+:tbc:           | 8606        | realm list   | [realmlist.wtf](#realmlistwtf)
+:wotlk:         | 12340       | realm list   | [realmlist.wtf](#realmlistwtf)
+:cata:          | 15595       | realm list   | [Config.wtf](#configwtf): **SET realmList**
+:mop:           | 18414       | realm list   | [Config.wtf](#configwtf): **SET portal**
+:wod:           | 21742       | Battle.net   | [connection_patcher](#connection-patcher)
+:legion:        | 26972       | Battle.net   | [connection_patcher](#connection-patcher)
+:bfa:           | 35662       | Battle.net   | [connection_patcher](#connection-patcher)
+:shadowlands:   | 45745       | Battle.net   | [Arctium Launcher](#arctium-launcher)
+:dragonflight:  | 55664       | Battle.net   | [Arctium Launcher](#arctium-launcher)
+:warwithin:     | 65299       | Battle.net   | [Arctium Launcher](#arctium-launcher)
+:midnight:      | 70575       | Battle.net   | [Burralis Game Launcher](#burralis-game-launcher)
+:forever:       | 69893–71139 | Battle.net   | [AscEmu Launcher](#ascemu-launcher)
 
 The world server answers only the client build it was compiled for. With a wrong **ClientVersion** in world.conf the client logs in but gets no answers: every NPC shows as Unknown and no button works.
 {: .info }
@@ -82,4 +83,9 @@ AscEmu signs the world connection with the same keys as the launcher expects, so
 
 ### Burralis Game Launcher
 
-The Midnight client (12.1.5) is started with the [Burralis Game Launcher](https://github.com/Burralis/Game-Launcher) pointed at your logonserver. The launcher needs a TLS certificate that is valid for the Battle.net host name it connects to; a self-signed certificate for 127.0.0.1 is enough for a local server. The portal setting of Config.wtf is handled by the launcher.
+The Midnight client (12.1.5) is started with the [Burralis Game Launcher](https://github.com/Burralis/) pointed at your logonserver. The launcher needs a TLS certificate that is valid for the Battle.net host name it connects to; a self-signed certificate for 127.0.0.1 is enough for a local server. The portal setting of Config.wtf is handled by the launcher.
+
+### AscEmu Launcher
+
+The AscEmu Launcher is the native launcher for **Forever** client. It supports the live and beta clients and applies the required Forever connection changes at runtime.<br />
+For installation, build instructions, supported client builds, configuration, and server certificate setup, see the [AscEmu Launcher documentation](https://github.com/AscEmu/AscEmu/blob/master/dep/launcher/README.md).
