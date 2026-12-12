@@ -162,10 +162,6 @@ Visual Studio **16, 17, 18** is supported.
 
 **3.** You should get a list with all available parts of our framework. Make your selection and press "Configure". Remember to create the folder specified under CMAKE_INSTALL_PREFIX, otherwise the INSTALL project will fail.
 
-You can choose which client should be supported by AscEmu.
-
-![cmake_3.png](/Wiki/images/installation.windows/cmake_3.png)
-
 **4.** Now you can click on "Generate"
 
 If you need maps, vmaps, mmaps enable menu item BUILD_TOOLS
