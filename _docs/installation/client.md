@@ -7,7 +7,7 @@ layout: single_markdown
 
 ### Connecting a client
 
-AscEmu serves one client version per world server, selected with ASCEMU_VERSION at compile time and **ClientVersion** in world.conf. How the client finds the server depends on its generation: the old clients read a realm list, the Battle.net clients from WoD on need their login host and certificate patched into the client or a launcher that does it at runtime.
+AscEmu is a single build that serves any supported client version; the version a world server runs is set with **ClientVersion** in world.conf. How the client finds the server depends on its generation: the old clients read a realm list, the Battle.net clients from WoD on need their login host and certificate patched into the client or a launcher that does it at runtime.
 
 Expansion       | Build       | Login        | How to connect
 :-------------: | :---------: | :----------: | :-------------
@@ -25,7 +25,7 @@ Expansion       | Build       | Login        | How to connect
 :midnight:      | 70575       | Battle.net   | [AscEmu Launcher](#ascemu-launcher)
 :forever:       | 69893–71139 | Battle.net   | [AscEmu Launcher](#ascemu-launcher)
 
-The world server answers only the client build it was compiled for. With a wrong **ClientVersion** in world.conf the client logs in but gets no answers: every NPC shows as Unknown and no button works.
+The world server answers the client build set with **ClientVersion** in world.conf. With a wrong **ClientVersion** the client logs in but gets no answers: every NPC shows as Unknown and no button works.
 {: .info }
 
 ### realmlist.wtf

@@ -147,13 +147,13 @@ cd ~/Development/AscEmu_build
 gcc
 
 ```console
-cmake -DCMAKE_INSTALL_PREFIX=~/Development/Server -DCMAKE_BUILD_TYPE=Release -DBUILD_WITH_WARNINGS=0 -DBUILD_TOOLS=0 -DASCEMU_VERSION=WotLK ~/Development/AscEmu
+cmake -DCMAKE_INSTALL_PREFIX=~/Development/Server -DCMAKE_BUILD_TYPE=Release -DBUILD_WITH_WARNINGS=0 -DBUILD_TOOLS=0 ~/Development/AscEmu
 ```
 
 clang
 
 ```console
-cmake -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_INSTALL_PREFIX=~/Development/Server -DCMAKE_BUILD_TYPE=Release -DBUILD_WITH_WARNINGS=0 -DBUILD_TOOLS=0 -DASCEMU_VERSION=WotLK ~/Development/AscEmu
+cmake -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_INSTALL_PREFIX=~/Development/Server -DCMAKE_BUILD_TYPE=Release -DBUILD_WITH_WARNINGS=0 -DBUILD_TOOLS=0 ~/Development/AscEmu
 ```
 
 <pre>
@@ -161,7 +161,6 @@ cmake -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_INSTALL_PREF
 -DCMAKE_BUILD_TYPE = choose from Release or Debug mode
 -DBUILD_WITH_WARNINGS = 0 (disabled) or 1 (enabled)
 -DBUILD_TOOLS = 0 (disabled) or 1 (enabled)
--DASCEMU_VERSION = choose from Classic, TBC, WotLK, Cata, Mop, WoD, Legion, BfA, Shadowlands, Dragonflight, TheWarWithin or Midnight
 -DAE_USE_PCH = 0 (disabled) or 1 (enabled) - Precompiled headers are enabled by default
 </pre>
 
@@ -313,7 +312,7 @@ Make sure RemotePassword matches the password in realms table in logon database 
              RemotePassword = "change_me_logon">
 ```
 
-Set **ClientVersion** in the **`<Realm1 ...>`** section to match the expansion the world server was compiled for.
+Set **ClientVersion** in the **`<Realm1 ...>`** section to the expansion the world server should serve.
 The value determines which client version the server communicates with. If the value is incorrect, the client receives no valid responses: NPCs appear as **Unknown**, and NPC interaction buttons do not work.
 {: .info }
 

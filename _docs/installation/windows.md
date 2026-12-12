@@ -178,7 +178,6 @@ Here is a quick view of the variables you can include with cmake command:
 -DCMAKE_BUILD_TYPE = choose from Release or Debug mode
 -DBUILD_WITH_WARNINGS = 0 (disabled) or 1 (enabled)
 -DBUILD_TOOLS = 0 (disabled) or 1 (enabled)
--DASCEMU_VERSION = choose from Classic, TBC, WotLK, Cata, Mop, WoD, Legion, BfA, Shadowlands, Dragonflight, TheWarWithin or Midnight
 -DUSE_PCH = 0 (disabled) or 1 (enabled) - Precompiled headers are enabled by default
 </pre>
 
@@ -307,7 +306,7 @@ In db ascemu_logon->realms. (**RemotePassword** must match).
 
 ![sql_2.png](/Wiki/images/installation.windows/sql_2.png)
 
-Set **ClientVersion** in the **`<Realm1 ...>`** section to match the expansion the world server was compiled for.
+Set **ClientVersion** in the **`<Realm1 ...>`** section to the expansion the world server should serve.
 The value determines which client version the server communicates with. If the value is incorrect, the client receives no valid responses: NPCs appear as **Unknown**, and NPC interaction buttons do not work.
 {: .info }
 
