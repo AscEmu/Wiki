@@ -155,7 +155,7 @@ Installing Visual Studio make sure to select '**Desktop Development with C++**' 
 
 **2.** Choose your compiler **Visual Studio** or other.
 
-Visual Studio **16, 17, 18** is supported.
+Visual Studio **17, 18** is supported.
 {: .success }
 
 ![cmake_2.png](/Wiki/images/installation.windows/cmake_2.png)
