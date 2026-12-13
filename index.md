@@ -21,6 +21,9 @@ description: Documentation, guides and resources for the AscEmu project.
 <section class="wk-home-cards" aria-label="Wiki sections">
     {% for section in site.data.navigation %}
         {% assign card_url = section.href %}
+        {% if section.children and section.children.size > 0 and card_url == nil %}
+            {% assign card_url = section.children.first.href %}
+        {% endif %}
         {% if section.type %}
             {% assign section_pages = site.docs | where: "type", section.type | sort: "title" %}
             {% if section_pages.size > 0 %}{% assign card_url = section_pages.first.url | prepend: "/Wiki" %}{% endif %}
