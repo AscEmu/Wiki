@@ -1,5 +1,6 @@
 /* ---------- homepage ---------- */
 /* Center the homepage document without a sidebar. */
+.wk-home .wk-menu, .wk-home .wk-toc-toggle { display: none; }
 .wk-home-layout { grid-template-columns: minmax(0, 1120px); justify-content: center; max-width: 1480px; margin: 0 auto; padding: 48px 24px 56px; align-items: start; }
 .wk-home-layout .wk-doc { padding: 0; background: transparent; border: 0; box-shadow: none; min-width: 0; }
 .wk-home-layout .wk-content { max-width: none; }
