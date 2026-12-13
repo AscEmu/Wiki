@@ -3,8 +3,8 @@
 body.wk-home .wk-menu { display: none; }
 /* Keep the header layout unchanged while hiding the homepage TOC control. */
 body.wk-home .wk-toc-toggle { visibility: hidden; pointer-events: none; }
-.wk-home-layout { display: block; max-width: 1120px; margin: 0 auto; padding: 48px 24px 56px; }
-.wk-home-layout .wk-doc { padding: 0; background: transparent; border: 0; box-shadow: none; min-width: 0; }
+.wk-home-layout { display: block; max-width: 1120px; margin: 0 auto; padding: 48px 24px 56px; border: 0; outline: 0; box-shadow: none; }
+.wk-home-layout > .wk-doc.ae-panel { padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; outline: 0; min-width: 0; }
 .wk-home-layout .wk-content { max-width: none; }
 .wk-home-layout .wk-pagefoot { display: none; }
 .wk-home-intro { margin: 0 0 24px; }
