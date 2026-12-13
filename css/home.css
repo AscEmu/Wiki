@@ -1,7 +1,9 @@
 /* ---------- homepage ---------- */
 /* Center the homepage document without a sidebar. */
 body.wk-home .wk-menu { display: none; }
-.wk-home-layout { display: block; max-width: 1120px; padding: 48px 24px 56px; }
+/* Keep the header layout unchanged while hiding the homepage TOC control. */
+body.wk-home .wk-toc-toggle { visibility: hidden; pointer-events: none; }
+.wk-home-layout { display: block; max-width: 1120px; margin: 0 auto; padding: 48px 24px 56px; }
 .wk-home-layout .wk-doc { padding: 0; background: transparent; border: 0; box-shadow: none; min-width: 0; }
 .wk-home-layout .wk-content { max-width: none; }
 .wk-home-layout .wk-pagefoot { display: none; }
