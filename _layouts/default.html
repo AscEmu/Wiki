@@ -27,13 +27,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yanone+Kaffeesatz:wght@400;600;700&family=Fira+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
     <link rel="stylesheet" href="/Wiki/css/wiki.css">
+    {% if page.home %}<link rel="stylesheet" href="/Wiki/css/home.css">{% endif %}
     <link rel="stylesheet" href="/Wiki/css/highlighter.css">
 
     <script src="/Wiki/js/emotes.js" defer></script>
     <script src="/Wiki/js/wiki.js" defer></script>
+    {% if page.home %}<script src="/Wiki/js/home-search.js" defer></script>{% endif %}
 </head>
 
-<body class="{% if page.url contains '/docs/history/' %}wk-history-page{% endif %}">
+<body class="{% if page.url contains '/docs/history/' %}wk-history-page{% endif %}{% if page.home %} wk-home{% endif %}">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <defs>
             <linearGradient id="aeLogoGrad" x1="0" y1="0" x2="0" y2="1">
@@ -44,11 +46,12 @@
         </defs>
     </svg>
 
+    <div class="ae-wipe-line" aria-hidden="true"></div>
+
     <div class="ae-grid-haze" aria-hidden="true"></div>
     <div class="ae-grid" aria-hidden="true"></div>
     <div class="ae-grid-glow" aria-hidden="true"></div>
     <div class="ae-glow-spot" id="ae-glow" aria-hidden="true"><div class="ae-glow-grid"></div></div>
-    <div class="ae-wipe-line" aria-hidden="true"></div>
 
     <div class="ae-page">
         <header class="ae-topbar wk-top">
@@ -76,8 +79,8 @@
         </header>
 
         <div class="wk-shade" id="wk-shade" hidden></div>
-        <div class="ae-wrap wk-layout" id="wk-layout">
-            {% include sidebar.html %}
+        <div class="ae-wrap wk-layout{% if page.home %} wk-home-layout{% endif %}" id="wk-layout">
+            {% unless page.home %}{% include sidebar.html %}{% endunless %}
 
             <main class="ae-panel wk-doc" id="wk-doc">
                 <article class="wk-content" id="wk-content">
@@ -93,12 +96,12 @@
                 </footer>
             </main>
 
-            <aside class="ae-panel wk-toc" id="wk-toc" aria-label="On this page" hidden>
+            {% unless page.home %}<aside class="ae-panel wk-toc" id="wk-toc" aria-label="On this page" hidden>
                 <div class="wk-toc-head">
                     <h2>On this page</h2>
                 </div>
                 <ul id="wk-toc-list"></ul>
-            </aside>
+            </aside>{% endunless %}
         </div>
 
         <footer class="wk-footer">

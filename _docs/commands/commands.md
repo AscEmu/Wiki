@@ -159,23 +159,22 @@ itemset     | m      | Adds item set to targeted char inventory.       | .char a
 
 ### .char set
 
-Subcommand    | Access | Description                                       | Usage
-------------- | ------ | ------------------------------------------------- | ----------------------------------------
-allexplored   | m      | Reveals the unexplored parts of the map.          | .char set allexplored
-gender        | m      | Changes gender of target. 0=male, 1=female.       | .char set  gender (gender)
-itemsrepaired | n      | Sets all items repaired for selected player       | .char set itemsrepaired
-level         | m      | Sets level of selected target to (x).             | .char set level (x)
-name          | m      | Renames character x to y.                         | .char set name (current_name) (new_name)
-phase         | m      | Sets phase of selected player                     | .char set phase (phase)
-speed         | m      | Sets speed of the selected target to (x).         | .char set speed (speed)
-name          | m      | Renames character x to y.                         | .char set name (current_name) (new_name)
-standing      | m      | Sets standing of faction x to y.                  | .char set standing(faction) (standing)
-talentpoints  | m      | Sets available talent points of the target.       | .char set talentpoints (amount)
-title         | m      | Sets pvp title for target                         | .char set title (hex)
-forcerename   | m      | Forces char x to rename on next login             | .char set forcerename (char_name)
-customize     | m      | Allows char x to customize on next login          | .char set customize (char_name)
-factionchange | m      | Allows char x to change the faction on next login | .char set factionchange (char_name)
-racechange    | m      | Allows char x to change the race on next login    | .char set racechange (char_name)
+Subcommand    | Access | Description                                                | Usage
+------------- | ------ | ---------------------------------------------------------- | ----------------------------------------
+name          | m      | Renames character x to y. (:forever: first and last names.)| .char set name (current_name) (:forever: current_surname) (new_name) (:forever: new_surname)
+allexplored   | m      | Reveals the unexplored parts of the map.                   | .char set allexplored
+gender        | m      | Changes gender of target. 0=male, 1=female.                | .char set  gender (gender)
+itemsrepaired | n      | Sets all items repaired for selected player                | .char set itemsrepaired
+level         | m      | Sets level of selected target to (x).                      | .char set level (x)
+phase         | m      | Sets phase of selected player                              | .char set phase (phase)
+speed         | m      | Sets speed of the selected target to (x).                  | .char set speed (speed)
+standing      | m      | Sets standing of faction x to y.                           | .char set standing(faction) (standing)
+talentpoints  | m      | Sets available talent points of the target.                | .char set talentpoints (amount)
+title         | m      | Sets pvp title for target                                  | .char set title (hex)
+forcerename   | m      | Forces char x to rename on next login                      | .char set forcerename (char_name)
+customize     | m      | Allows char x to customize on next login                   | .char set customize (char_name)
+factionchange | m      | Allows char x to change the faction on next login          | .char set factionchange (char_name)
+racechange    | m      | Allows char x to change the race on next login             | .char set racechange (char_name)
 
 ### .char list
 

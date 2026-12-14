@@ -1,0 +1,58 @@
+- title: Wiki start
+  description: Get started with AscEmu Wiki and resources. 
+  icon: book-open
+  href: /Wiki/wiki-start/
+- title: Getting Started
+  description: Installation, configuration and setup guides.
+  icon: book-open
+  type: installguide
+- title: Database
+  description: Logon, Character and World database documentation.
+  icon: database
+  children:
+    - title: Auto Database Update
+      href: /Wiki/database/auto_update
+    - title: Logon Database
+      collection: logondb
+    - title: Character Database
+      collection: characterdb
+    - title: World Database
+      collection: worlddb
+- title: Access & Commands
+  description: Server commands, access levels and administration.
+  icon: terminal
+  type: command
+- title: Dev Docs
+  description: Coding standards, MySQL standards and client versions.
+  icon: code
+  children:
+    - title: Coding Standards
+      href: /Wiki/docs/coding-standards/
+    - title: MySQL Standards
+      href: /Wiki/docs/mysql-standards/
+    - title: Client Versions
+      href: /Wiki/docs/docs_dev/clientversions
+- title: Core Docs
+  description: Core architecture, packets, serialization and debugging.
+  icon: server
+  children:
+    - title: Packet Serialization
+      href: /Wiki/docs/docs_core/packet_serialization
+    - title: Packets
+      href: /Wiki/docs/packets
+    - title: Wow Data
+      href: /Wiki/docs/docs_core/wow_data
+    - title: Debugging
+      href: /Wiki/docs/docs_core/debugging
+    - title: LogonComm
+      href: /Wiki/docs/docs_core/logoncomm
+- title: Scripts Docs
+  description: Lua scripting methods and script development standards.
+  icon: file-code
+  children:
+    - title: Lua Methods
+      href: /Wiki/docs/standards_scripts/standards_lua
+- title: History
+  description: Project history, releases and development milestones.
+  icon: history
+  href: /Wiki/docs/history/
